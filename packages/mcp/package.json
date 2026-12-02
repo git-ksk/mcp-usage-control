@@ -1,6 +1,6 @@
 {
   "name": "mcp-usage-control-mcp",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "Wrap MCP TypeScript SDK v2 tools with atomic quotas, credits and failure-safe usage settlement.",
   "type": "module",
   "license": "Apache-2.0",

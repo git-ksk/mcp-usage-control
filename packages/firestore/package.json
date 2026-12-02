@@ -1,6 +1,6 @@
 {
   "name": "mcp-usage-control-firestore",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "Transactional Firestore store for shared MCP quotas and credits.",
   "type": "module",
   "license": "Apache-2.0",

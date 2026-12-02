@@ -4,6 +4,14 @@
 
 All notable project changes are recorded here.
 
+## [1.4.0] — candidate (publication separately authorized)
+
+- Runnable official-SDK authenticated Free/Plus monthly quotas, tenant budgets, plan/window transitions and stable operation identity.
+- Bounded fake AI API cost control: pre-growth before exposure, actual settlement and conservative stop on ambiguous acknowledgements.
+- Packed consumer provider E2E and bilingual production onboarding/migration guides for Redis, Cloudflare and Firestore.
+- Fix verifier stdin import; preserve existing API, persisted schema and SDK peer floor.
+- Defer first-class Tasks and remote vector initial-reserve reconciliation until interoperability gates are proven (#275/#273).
+
 ## [1.3.2] - 2026-12-02
 
 Released on GitHub and npm across all five packages. See [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) for publication verification.

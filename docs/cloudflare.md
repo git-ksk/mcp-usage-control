@@ -2,6 +2,8 @@
 
 [English](cloudflare.md) | [日本語](cloudflare.ja.md)
 
+[Production integration reference](production-integration.md): authenticated monthly quotas, bounded AI API cost control, provider selection and migration.
+
 `mcp-usage-control-cloudflare` implements the core `UsageStore` contract with a SQLite-backed Cloudflare Durable Object.
 
 ## Install

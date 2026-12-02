@@ -119,3 +119,13 @@ test('CLI invoked through a symbolic-link path never silently skips verification
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test('both verification modules can be imported from stdin without a CLI path', () => {
+  const registry = new URL('./verify-npm-registry.mjs', import.meta.url).href;
+  const consumer = new URL('./verify-npm-consumer.mjs', import.meta.url).href;
+  const child = spawnSync(process.execPath, ['--input-type=module', '-'], {
+    input: 'await import(' + JSON.stringify(registry) + '); await import(' + JSON.stringify(consumer) + ');',
+    encoding: 'utf8',
+  });
+  assert.equal(child.status, 0, child.stderr);
+});

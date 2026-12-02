@@ -11,6 +11,8 @@
 
 [English](README.md) · [日本語](README.ja.md)
 
+[本番導入リファレンス](docs/production-integration.ja.md)：認証済み月次クォータ、上限付きAI APIコスト管理、Store選択と移行。
+
 [クイックスタート](#クイックスタート) · [ドキュメント](docs/README.ja.md) · [MCP実行サンプル](examples/mcp-protect-tool/README.ja.md) · [Core実行例](examples/free-plus-credits/README.md) · [貢献する](CONTRIBUTING.ja.md)
 
 </div>

@@ -2,6 +2,8 @@
 
 [English](cloudflare.md) | [日本語](cloudflare.ja.md)
 
+[本番導入リファレンス](production-integration.ja.md)：認証済み月次クォータ、上限付きAI APIコスト管理、Store選択と移行。
+
 `mcp-usage-control-cloudflare` はSQLite-backed Cloudflare Durable Objectでcore `UsageStore` contractを実装します。
 
 ## インストール

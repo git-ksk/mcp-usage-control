@@ -2,6 +2,8 @@
 
 [English](redis.md) | [日本語](redis.ja.md)
 
+[Production integration reference](production-integration.md): authenticated monthly quotas, bounded AI API cost control, provider selection and migration.
+
 `mcp-usage-control-redis` is the distributed production-store adapter for `mcp-usage-control`.
 
 ## Install

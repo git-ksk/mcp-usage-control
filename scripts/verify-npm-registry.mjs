@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { realpathSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -104,7 +104,7 @@ export async function verifyRegistryVisibility({
 
 // Canonicalize executable paths: /tmp and other symlinked launch paths must
 // never silently bypass verification and return exit code 0.
-if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   const [version, artifactsDirectory, onePackage] = process.argv.slice(2);
   if (!version || !artifactsDirectory) {
     console.error('usage: node scripts/verify-npm-registry.mjs <version> <immutable-release-artifacts-dir> [one-package-name]');

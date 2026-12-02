@@ -2,6 +2,8 @@
 
 [English](firestore.md) | [日本語](firestore.ja.md)
 
+[Production integration reference](production-integration.md): authenticated monthly quotas, bounded AI API cost control, provider selection and migration.
+
 `mcp-usage-control-firestore` is a `UsageStore` adapter backed by server-side Firestore transactions.
 
 ## Install
