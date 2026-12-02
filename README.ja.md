@@ -2,7 +2,9 @@
 
 # mcp-usage-control
 
-**AIエージェントの利用上限を守る。MCPツールの原子的なクォータ・クレジット管理。**
+**MCPツールの予算超過を、実行前に防ぐ。**
+
+既存のMCPサーバーにクォータ・クレジット・コスト上限を組み込むTypeScriptライブラリ。
 
 [![npm](https://img.shields.io/npm/v/mcp-usage-control?color=0f766e)](https://www.npmjs.com/package/mcp-usage-control)
 [![CI](https://github.com/git-ksk/mcp-usage-control/actions/workflows/ci.yml/badge.svg)](https://github.com/git-ksk/mcp-usage-control/actions/workflows/ci.yml)
@@ -13,37 +15,15 @@
 
 [本番導入リファレンス](docs/production-integration.ja.md)：認証済み月次クォータ、上限付きAI APIコスト管理、Store選択と移行。
 
-[クイックスタート](#クイックスタート) · [ドキュメント](docs/README.ja.md) · [MCP実行サンプル](examples/mcp-protect-tool/README.ja.md) · [Core実行例](examples/free-plus-credits/README.md) · [貢献する](CONTRIBUTING.ja.md)
+[クイックスタート](#クイックスタート) · [既存のMCPツールに組み込む](#既存のmcpツールに組み込む) · [ドキュメント](docs/README.ja.md) · [MCP実行サンプル](examples/mcp-protect-tool/README.ja.md) · [Core実行例](examples/free-plus-credits/README.ja.md) · [貢献する](CONTRIBUTING.ja.md)
 
 </div>
 
 ![残り10クレジットに対して2件のリクエストが競合しても、実行前の一括予約で1件だけを許可します。](docs/assets/usage-control.svg)
 
-Free/Plusのクレジット、ユーザーごとの利用上限、組織全体の共通予算をMCPツールに組み込めます。`mcp-usage-control` は処理の前に利用枠を一括で予約し、終了後に実際の使用量を確定するライブラリです。
+使用量の記録や実行後のカウンター更新だけでは、並列実行時に予算を超えることがあります。`mcp-usage-control` は処理の前に利用枠を一括で予約し、終了後に実際の使用量を確定するライブラリです。Free/Plusのクレジット、ユーザー・組織単位の利用上限、最大消費量を制御できるAI APIに適しています。
 
-残り10クレジットに対して10クレジットのレポートが2件同時に要求されても、開始できるのは1件だけ。有料処理の開始後にワーカーが落ちた場合は、不明な使用量を安易に返却しません。同じ処理の再試行では、再実行防止情報の保持期間中、別の予約を新たに作りません。
-
-## こんなサービスに
-
-- **Free / Plus:** 無料ユーザーに月50クレジット、有料ユーザーに500クレジット。並列実行でも上限を超えないように制御する。
-- **AI APIのコスト管理:** 最大消費量を実行前に予約し、実測値で精算する。追加消費は追加予約できた場合だけ許可する。
-- **マルチテナントSaaS:** ユーザー・組織の利用枠を同時に確保し、どちらか不足すれば実行を拒否する。
-
-既存のMCPサーバーに組み込むライブラリで、専用ゲートウェイや課金サービスは不要です。コスト上限の保証には、最大消費量の事前予約または追加消費前の原子的な追加予約が必要です。
-
-[実践導入ガイド](docs/adoption-quickstart.ja.md) · [実行可能なMCPデモ](examples/mcp-protect-tool/README.ja.md) · [AI APIコスト管理](docs/cost-bearing-operations.ja.md) · [性能測定と制約](docs/provider-benchmarks.ja.md)
-
-## できること
-
-| 実現したいこと | 提供する仕組み |
-| --- | --- |
-| Free/Plusプランやツールごとのクレジット | アプリで定義できる消費量と利用上限 |
-| ユーザー・組織・日次・月次の上限 | 関係するすべての利用枠を一括予約 |
-| 同時実行や再試行への対応 | 原子的な予約と、同じ処理の重複予約防止 |
-| 長時間処理や中断への対応 | 更新可能なリースと、障害時の保守的な使用量保持 |
-| 既存インフラへの導入 | Memory・Redis・Cloudflare Durable Objects・Firestore |
-
-コアはMCPに依存せず、独自の処理にも組み込めます。認証、サブスクリプション課金、請求、業務処理の重複実行防止はアプリ側が担当します。単純な「毎分何リクエスト」という制限だけなら、一般的なレートリミッターで十分です。
+**残り10クレジットで10クレジットの処理が2件同時に来ても、開始できるのは1件だけ。**有料処理の開始後にワーカーが落ちた場合は、不明な使用量を安易に返却しません。同じ処理の再試行では、再実行防止情報の保持期間中、別の予約を新たに作りません。
 
 ## クイックスタート
 
@@ -91,7 +71,62 @@ for (const result of results) {
 
 **次のステップ：** [導入ガイド](docs/getting-started.ja.md) / [`protectTool()` でMCPツールを保護する](docs/mcp-integration.ja.md)
 
-### Free / Plusの実行例
+## 既存のMCPツールに組み込む
+
+公式MCP TypeScript SDK v2のツールハンドラーを `protectTool()` で包むだけで、実行前の予約、コスト発生の記録、リース更新、使用量の確定が行われます。
+
+```sh
+npm install mcp-usage-control mcp-usage-control-mcp @modelcontextprotocol/server@^2.3.1 zod@^4.6.7
+```
+
+次は認証済みユーザーに50クレジットの枠を設け、レポート1回につき10クレジットを消費する固定コストの組み込み例です。既存サーバーの登録関数として使います。
+
+```js
+import { MemoryUsageStore, UsageControl } from 'mcp-usage-control';
+import { protectTool } from 'mcp-usage-control-mcp';
+import * as z from 'zod/v4';
+
+const control = new UsageControl(new MemoryUsageStore(), {
+  quote: ({ principal }) => ({
+    decision: 'allow',
+    units: 10,
+    budget: {
+      key: JSON.stringify(['report', principal.tenantId ?? null, principal.id]),
+      limit: 50,
+    },
+  }),
+});
+
+export function registerReport(server, getPrincipal, generateReport) {
+  const protectedReport = protectTool({
+    control,
+    tool: 'report',
+    principal: getPrincipal,
+    operationId: args => args.actionId,
+  }, async () => ({
+    content: [{ type: 'text', text: await generateReport() }],
+  }));
+
+  server.registerTool('report', {
+    description: 'Generate a report',
+    inputSchema: z.object({ actionId: z.string().uuid() }).strict(),
+  }, async (args, ctx) => {
+    try {
+      return await protectedReport(args, ctx);
+    } catch {
+      return { isError: true, content: [{ type: 'text', text: 'Report unavailable' }] };
+    }
+  });
+}
+```
+
+アプリ側で認証・認可を済ませた信頼できるPrincipalを毎回取得する `getPrincipal(ctx)` と、実際の処理 `generateReport()` を渡してください。操作UUIDは同じ操作の再試行で再利用します。重複防止は保持期間内に限られ、結果の再配信は行いません。新しい操作には新しいUUIDを使用します。操作UUIDは認可の証明ではありません。
+
+この例では成功時に予約した10クレジットを消費し、処理開始後の使用量が不明な場合も保守的に保持します。期間を設けない固定クレジット枠です。月次枠・Free/Plus・組織共通枠や変動費用には[本番導入リファレンス](docs/production-integration.ja.md)を参照してください。公開前に認証・入力/HTTP body上限・エラー処理・永続Store・リース喪失時の処理停止などを設定します。Storeはリクエストごとに作り直さず、複数インスタンスでは共有Storeを使ってください。
+
+**実際のMCP通信も試す:** リポジトリをcloneし、下記の実行例と同じ手順で依存関係を入れて `pnpm example:mcp` を実行します。[実行サンプル](examples/mcp-protect-tool/README.ja.md) · [組み込みガイド](docs/mcp-integration.ja.md)
+
+## Free / Plusの実行例
 
 Freeプランの残り10クレジットを2件のレポートが取り合うケースと、同じ処理の重複予約防止を自動検証します。
 
@@ -110,7 +145,29 @@ PASS: duplicate logical operation was rejected instead of charging another 10 cr
 The same policy can quote Plus users at 500 credits/month.
 ```
 
-[サンプルの詳細を見る →](examples/free-plus-credits/README.md)
+[サンプルの詳細を見る →](examples/free-plus-credits/README.ja.md)
+
+## こんなサービスに
+
+- **Free / Plus:** 無料ユーザーに月50クレジット、有料ユーザーに500クレジット。並列実行でも上限を超えないように制御する。
+- **AI APIのコスト管理:** 最大消費量を実行前に予約し、実測値で精算する。追加消費は追加予約できた場合だけ許可する。
+- **マルチテナントSaaS:** ユーザー・組織の利用枠を同時に確保し、どちらか不足すれば実行を拒否する。
+
+既存のMCPサーバーに組み込むライブラリで、専用ゲートウェイや課金サービスは不要です。コスト上限の保証には、最大消費量の事前予約または追加消費前の原子的な追加予約が必要です。
+
+[実践導入ガイド](docs/adoption-quickstart.ja.md) · [実行可能なMCPデモ](examples/mcp-protect-tool/README.ja.md) · [AI APIコスト管理](docs/cost-bearing-operations.ja.md) · [性能測定と制約](docs/provider-benchmarks.ja.md)
+
+## できること
+
+| 実現したいこと | 提供する仕組み |
+| --- | --- |
+| Free/Plusプランやツールごとのクレジット | アプリで定義できる消費量と利用上限 |
+| ユーザー・組織・日次・月次の上限 | 関係するすべての利用枠を一括予約 |
+| 同時実行や再試行への対応 | 原子的な予約と、同じ処理の重複予約防止 |
+| 長時間処理や中断への対応 | 更新可能なリースと、障害時の保守的な使用量保持 |
+| 既存インフラへの導入 | Memory・Redis・Cloudflare Durable Objects・Firestore |
+
+コアはMCPに依存せず、独自の処理にも組み込めます。認証、サブスクリプション課金、請求、業務処理の重複実行防止はアプリ側が担当します。単純な「毎分何リクエスト」という制限だけなら、一般的なレートリミッターで十分です。
 
 ## 仕組み
 
@@ -160,7 +217,7 @@ npm install mcp-usage-control mcp-usage-control-mcp mcp-usage-control-redis
 | 途中で増える消費量や異なる単位を扱う | [段階的な予約拡張](docs/progressive-mcp-integration.ja.md) · [利用量ベクトル](docs/vector-usage.ja.md) |
 | 利用状況や障害を調べる | [トラブルシューティング](docs/troubleshooting.ja.md) · [可観測性](docs/observability.ja.md) · [状態の照合](docs/operation-reconciliation.ja.md) |
 | 独自のストアを実装する | [ストア実装契約と適合性検証](docs/store-contract.ja.md) |
-| 対応範囲やリリースの検証結果を確認する | [v1検証結果](docs/v1-readiness.ja.md) · [変更履歴](CHANGELOG.md) · [ロードマップ](docs/roadmap.ja.md) |
+| 対応範囲やリリースの検証結果を確認する | [v1検証結果](docs/v1-readiness.ja.md) · [変更履歴](CHANGELOG.ja.md) · [ロードマップ](docs/roadmap.ja.md) |
 
 [ドキュメント一覧へ →](docs/README.ja.md)
 
