@@ -12,7 +12,7 @@ The project should deepen correctness and production usability at that boundary 
 
 ## Current baseline
 
-**v1.3.0 has shipped on GitHub and npm (2026-10-20); v1.3.1 is a scoped security patch candidate, not yet published.** The five Node.js 22+ packages preserve the protected transactional usage-enforcement and durable-flow contracts. v1.3.0 has independently authorized source/registry releases, with artifact-byte/provenance verification documented in [#268](https://github.com/git-ksk/mcp-usage-control/issues/268). The earlier v1.2.0 distribution evidence is recorded in [#252](https://github.com/git-ksk/mcp-usage-control/issues/252). See [v1.3.0](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.0); the new security maintenance plan is [#300](https://github.com/git-ksk/mcp-usage-control/issues/300).
+**v1.3.1 shipped on GitHub and npm on 2026-10-26 (UTC), across all five packages.** The five Node.js 22+ packages preserve the protected transactional usage-enforcement and durable-flow contracts. v1.3.0 has independently authorized source/registry releases, with artifact-byte/provenance verification documented in [#268](https://github.com/git-ksk/mcp-usage-control/issues/268). The earlier v1.2.0 distribution evidence is recorded in [#252](https://github.com/git-ksk/mcp-usage-control/issues/252). See [v1.3.0](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.0); the new security maintenance plan is [#300](https://github.com/git-ksk/mcp-usage-control/issues/300).
 
 The first-publication gate #6 remains complete and closed. v1.1.0 used the same separately authorized manual Trusted Publishing path, with registry provenance and byte identity against GitHub Release assets independently verified. Future registry publications remain separately authorized operations; source-release progress never implies registry publication.
 
@@ -186,7 +186,7 @@ The v1.1.1 maintenance plan **shipped** under separately approved source/npm rel
 3. Portable conformance, provider-specific regression evidence, supported-runtime/peer matrix, and the protected aggregate release gate remain green, with bilingual docs and examples kept synchronized.
 4. No embedded authentication, subscription billing, pricing catalog, generic gateway/control plane, authoritative dashboard, or business-side-effect replay is added to the core.
 
-**Historical execution:** v1.1.1 and v1.2.0 security/implementation/audit work and separately approved GitHub/npm publishing are complete. Outstanding Dependabot/Actions proposals still require individual compatibility review. For next work see v1.3.1 security maintenance and the conditional v1.4.0 candidates below.
+**Historical execution:** v1.1.1 and v1.2.0 security/implementation/audit work and separately approved GitHub/npm publishing are complete. Outstanding Dependabot/Actions proposals still require individual compatibility review. For next work see adoption and the conditional v1.4.0 candidates below.
 
 ## v1.3.0 — durable MCP multi-round provider parity (released 2026-10-20)
 
@@ -208,15 +208,22 @@ The v1.1.1 maintenance plan **shipped** under separately approved source/npm rel
 
 **Outside scope:** authentication/entitlements, billing ledgers, pricing catalog, gateway/router, task scheduling, business-result replay, globally eventually consistent overspend mode, and generic automatic retries of ambiguous writes. Authenticated principal, action identity, signed requestState, durable provider/accounting identity and business-side effects remain application-owned.
 
-## v1.3.1 — security maintenance patch candidate
+## v1.3.1 — security maintenance patch (released)
 
-**Status: in progress, no GitHub Release or npm publication authorized.** [Release issue #300](https://github.com/git-ksk/mcp-usage-control/issues/300). The scheduled 2026-10-26 security audit found four High advisories: MCP SDK server (<2.3.0, cross-client message isolation and memory exhaustion), Zod (<4.6.6, validation memory exhaustion), and Vite (<=7.3.6, Windows-only dev-tool launch-editor path check).
+**Status: released.** The [GitHub Release](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.1) and all five npm versions are published. Independent verify-only rerun succeeded; post-publish propagation hardening remains in [#303](https://github.com/git-ksk/mcp-usage-control/issues/303). The following are historical maintenance requirements. [Release issue #300](https://github.com/git-ksk/mcp-usage-control/issues/300). The scheduled 2026-10-26 security audit found four High advisories: MCP SDK server (<2.3.0, cross-client message isolation and memory exhaustion), Zod (<4.6.6, validation memory exhaustion), and Vite (<=7.3.6, Windows-only dev-tool launch-editor path check).
 
 - Update the official SDK server minimum (including the published MCP adapter peer range), Zod, Vite and patched Vitest; audit exactly the workspace lockfile and packaged consumer compatibility. [#278](https://github.com/git-ksk/mcp-usage-control/pull/278) is overlapping Dependabot input, not an automatic merge instruction.
 - Harden runnable HTTP MCP examples with finite body and tool-argument collection bounds, a fresh server/transport per request, and tests showing oversized input never enters a metered handler. Third-party consumers must set their own limits: an SDK upgrade alone does **not** enable `maxToolInputElements`.
 - Validate Node 22/24, provider E2E on Redis / Firestore Emulator / Cloudflare workerd, official SDK and clean tarball consumer tests, protected `test (22)`, plus zero unmitigated High/Critical advisories. Any skipped provider proof must remain an explicit release blocker.
 - Preserve frozen Core/Store/replay/settlement/flow semantics and bilingual user-facing compatibility notes. Raising the SDK peer minimum is an intentional security compatibility constraint; assess consumer impact before declaring this a patch-safe release.
 - GitHub/source release and npm Trusted Publishing are **separate, explicitly authorized** operations after final exact-SHA checks, not implied by a PR merge or version bump.
+
+## Adoption and integration (parallel to feature development)
+
+- Improve discovery, bilingual README and onboarding first; explain practical problems and safety boundaries.
+- Explore authenticated Free/paid plans, AI API cost-control and provider-specific integration guides. Authentication, billing and business idempotency stay application-owned.
+- Track documented adoption, articles, views and download trends without treating automated downloads as unique users.
+- npm package metadata changes belong to a future authorized release. Adoption work does not change accounting contracts or authorize publication.
 
 ## v1.4.0 candidate — conditional protocol enhancements
 

@@ -12,7 +12,7 @@ generic gateway、billing ledger、governance system、workflow engineへ広げ�
 
 ## 現在のbaseline
 
-**v1.3.0は2026-10-20にGitHub/npm公開・検証済み。v1.3.1は未公開のセキュリティ修正候補です。** Node.js 22+の5パッケージで既存のtransactional usage enforcementとdurable flowの契約を維持します。v1.3.0のGitHub Releaseとnpm Trusted Publishingは個別承認・成果物一致・provenance検証を完了（[#268](https://github.com/git-ksk/mcp-usage-control/issues/268)）。以前のv1.2.0検証は[#252](https://github.com/git-ksk/mcp-usage-control/issues/252)に記録済みです。[v1.3.0 Release](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.0) と新規保守計画 [#300](https://github.com/git-ksk/mcp-usage-control/issues/300) を参照してください。
+**v1.3.1は2026-10-27（JST）にGitHub/npm公開済み（全5パッケージ）。** Node.js 22+の5パッケージで既存のtransactional usage enforcementとdurable flowの契約を維持します。v1.3.0のGitHub Releaseとnpm Trusted Publishingは個別承認・成果物一致・provenance検証を完了（[#268](https://github.com/git-ksk/mcp-usage-control/issues/268)）。以前のv1.2.0検証は[#252](https://github.com/git-ksk/mcp-usage-control/issues/252)に記録済みです。[v1.3.0 Release](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.0) と新規保守計画 [#300](https://github.com/git-ksk/mcp-usage-control/issues/300) を参照してください。
 
 初回publication gate #6は完了・close済みです。v1.1.0もseparate authorizationされたmanual Trusted Publishing pathを使い、registry provenanceとGitHub Release assetとのbyte identityを独立verifyしました。今後のregistry publicationも引き続き独立authorize対象です。
 
@@ -186,7 +186,7 @@ v1.1.1の保守計画（#246、#248）と、v1.2.0のDeveloper Experience改善�
 3. portable conformance、provider別の回帰証拠、対応runtime/peer matrix、protected aggregate release gateがgreenであり、英日docsと例が一致すること。
 4. 認証、サブスクリプション請求、価格表、汎用gateway/control plane、権威的なdashboard、業務副作用の再実行をcoreへ持ち込まないこと。
 
-**過去の実施:** v1.1.1とv1.2.0の実装・監査・個別承認されたGitHub/npm公開は完了しました。未マージのDependabot/Actions PRは引き続き別途互換性を審査します。次の実行計画はv1.3.1保守と条件付きv1.4.0候補を参照してください。
+**過去の実施:** v1.1.1とv1.2.0の実装・監査・個別承認されたGitHub/npm公開は完了しました。未マージのDependabot/Actions PRは引き続き別途互換性を審査します。次の実行計画は普及・導入改善と条件付きv1.4.0候補を参照してください。
 
 ## v1.3.0 — MCP複数ラウンドのProvider対応強化（2026-10-20公開済み）
 
@@ -208,15 +208,22 @@ v1.1.1の保守計画（#246、#248）と、v1.2.0のDeveloper Experience改善�
 
 **対象外：** 認証・entitlement、請求台帳、価格表、汎用gateway、Task scheduler、業務結果の再実行、結果整合性を犠牲にしたfail-openや曖昧なStore書込の自動retry。信頼できるprincipalと操作ID、署名requestState、業務冪等性はアプリケーション責務です。
 
-## v1.3.1 — セキュリティ保守パッチ候補
+## v1.3.1 — セキュリティ保守パッチ（公開済み）
 
-**状況：対応中。GitHub Release・npm公開は未承認。** [親Issue #300](https://github.com/git-ksk/mcp-usage-control/issues/300)。2026-10-26の定期監査でHigh 4件を検出。MCP SDK server（<2.3.0、HTTP client間メッセージ混線・メモリ枯渇）、Zod（<4.6.6、検証時のメモリ枯渇）、Vite（<=7.3.6、Windowsの開発ツール経由のパス検証回避）。
+**状況：公開済み。** [GitHub Release](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.1) とnpm全5パッケージの公開を確認。公開後の独立した再検証も成功。検証CIの伝播遅延対策は[#303](https://github.com/git-ksk/mcp-usage-control/issues/303)に残します。以下は当時の保守要件です。 [親Issue #300](https://github.com/git-ksk/mcp-usage-control/issues/300)。2026-10-26の定期監査でHigh 4件を検出。MCP SDK server（<2.3.0、HTTP client間メッセージ混線・メモリ枯渇）、Zod（<4.6.6、検証時のメモリ枯渇）、Vite（<=7.3.6、Windowsの開発ツール経由のパス検証回避）。
 
 - MCP SDK serverの下限を公開MCP adapter peer含め更新し、Zod/Vite/Vitestとlockfileを最小修正。[#278](https://github.com/git-ksk/mcp-usage-control/pull/278)は既存Dependabotの参照対象であり自動マージしない。
 - 実行可能なHTTP MCPサンプルはbodyサイズとtool inputの要素数に上限を設け、requestごとに新しいserver/transportを生成。過大入力で有料handlerへ到達しないことを検証。SDKのアップグレードだけでは`maxToolInputElements`は有効にならず、利用側でも明示設定が必要。
 - Node 22/24、Redis/Firestore Emulator/Cloudflare workerdのprovider E2E、公式SDK/packed consumer、protected `test (22)`、High/Critical監査ゼロを合格条件とする。未実施ゲートはrelease blockerとして記録。
 - Core/Store/replay/settlement/flowの既存契約は維持。peer下限の引き上げはセキュリティ上の明示的な互換性変更として利用側影響を評価し、patchとして許容できることを確認する。
 - GitHub/source Releaseとnpm Trusted Publishingは最終SHAの検証後も**個別明示承認**が必要で、PRマージ・version変更は公開承認ではない。
+
+## 普及・導入改善（機能開発と並行）
+
+- 公開情報・検索性・日英READMEと導入例の整備を先行し、利用者の課題と安全性の境界を明確にする。
+- 認証済みFree/Plus、AI APIコスト管理、プロバイダー別導入のガイドを検討。認証・決済・業務冪等性はアプリ側責務のまま。
+- 外部導入例、記事、閲覧・ダウンロードの傾向を追跡する。ただし自動処理によるDLを利用者数とみなさない。
+- npmパッケージ変更は次回の承認されたリリースで反映する。普及施策は既存会計契約の変更や公開承認を意味しない。
 
 ## v1.4.0候補 — 実証を条件とするProtocol機能
 
