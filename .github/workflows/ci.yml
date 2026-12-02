@@ -487,7 +487,7 @@ jobs:
           # Each run must use a fresh accounting domain. Reusing Wrangler's default
           # .wrangler/state can leave old budgets and make conformance fail spuriously.
           WORKERD_STATE_DIR="$(mktemp -d)"
-          pnpm dlx wrangler@4.114.0 dev --local \
+          pnpm dlx wrangler@4.170.0 dev --local \
             --persist-to "$WORKERD_STATE_DIR" \
             --config packages/cloudflare/wrangler.test.jsonc \
             --port 8799 >/tmp/muc-cloudflare-wrangler.log 2>&1 &

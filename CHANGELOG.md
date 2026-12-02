@@ -10,6 +10,7 @@ All notable project changes are recorded here.
 - Improve all five npm descriptions, keywords and onboarding links.
 - Address the critical cross-spawn advisory with a targeted 7.1.0 override; update selected CI action pins. Retain Node 22+, peer floors and Store contracts.
 - Clarify bilingual release procedures and historical benchmark environments/limitations.
+- Qualify a newer local-only Wrangler test runner for recurrent workerd transport failures (#296); preserve compatibility date and strict provider gates.
 
 ## [1.3.1]
 

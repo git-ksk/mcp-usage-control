@@ -10,6 +10,7 @@
 - npm全5パッケージのdescription、keywords、導入リンクを改善。
 - cross-spawnのCritical修正（7.1.0への限定override）と互換性が確認可能なCI action更新。Node 22+・peer下限・Store契約は維持。
 - 日英リリース手順と既存benchmarkの環境・制約を整理。
+- workerd通信障害再発（#296）に対しローカル検証用Wrangler更新を検証。compatibility dateと厳格なprovider gateは維持。
 
 ## [1.3.1]
 
