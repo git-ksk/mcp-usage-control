@@ -4,9 +4,12 @@
 
 All notable project changes are recorded here.
 
-## [Unreleased]
+## [1.3.2] — candidate (GitHub/npm publication separately authorized)
 
-No entries yet.
+- #303: retry only exact-version ETARGET on bounded fresh consumers/caches; mandatory signature and provenance evidence for all five packages. Verify-only never republishes.
+- Improve all five npm descriptions, keywords and onboarding links.
+- Address the critical cross-spawn advisory with a targeted 7.1.0 override; update selected CI action pins. Retain Node 22+, peer floors and Store contracts.
+- Clarify bilingual release procedures and historical benchmark environments/limitations.
 
 ## [1.3.1]
 

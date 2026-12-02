@@ -1,8 +1,10 @@
 # mcp-usage-control
 
-Core package for concurrency-safe MCP usage enforcement. MCP and storage vendor independent.
+Atomic quotas, credits and cost-bearing usage enforcement for MCP tools and AI agents.
 
 > **Distribution:** Check the current published version on [npm](https://www.npmjs.com/package/mcp-usage-control) and find verified source artifacts on [GitHub Releases](https://github.com/git-ksk/mcp-usage-control/releases). For an unreleased source candidate or local tarballs, follow [Use from source](https://github.com/git-ksk/mcp-usage-control/blob/main/docs/using-from-source.md).
+
+[Practical adoption guide](https://github.com/git-ksk/mcp-usage-control/blob/main/docs/adoption-quickstart.md) · [Production store selection](https://github.com/git-ksk/mcp-usage-control/blob/main/docs/getting-started.md) · [Cost-bearing operations](https://github.com/git-ksk/mcp-usage-control/blob/main/docs/cost-bearing-operations.md)
 
 ## English
 

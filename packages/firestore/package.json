@@ -1,7 +1,7 @@
 {
   "name": "mcp-usage-control-firestore",
-  "version": "1.3.1",
-  "description": "Transactional Firestore usage store for mcp-usage-control.",
+  "version": "1.3.2",
+  "description": "Transactional Firestore store for shared MCP quotas and credits.",
   "type": "module",
   "license": "Apache-2.0",
   "sideEffects": false,
@@ -50,7 +50,12 @@
     "usage",
     "quota",
     "credits",
-    "atomic"
+    "atomic",
+    "model-context-protocol",
+    "ai-agents",
+    "usage-control",
+    "quota-management",
+    "cost-control"
   ],
   "publishConfig": {
     "access": "public"

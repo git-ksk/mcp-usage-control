@@ -162,6 +162,10 @@ npm install mcp-usage-control mcp-usage-control-mcp mcp-usage-control-redis
 
 [ドキュメント一覧へ →](docs/README.ja.md)
 
+## ベンチマーク（再現用の過去データ）
+
+[2026-08-29の4ストアの測定結果](docs/benchmarks/) と [再現手順・制約](docs/provider-benchmarks.ja.md) を公開しています。Node 22.23.2 / Linux arm64の小規模なローカル・エミュレーター測定で、現在の本番SLOやプロバイダー間の性能順位ではありません。
+
 ## プロジェクトの状態
 
 **v1.3.1** は2026-10-27（JST）にGitHubとnpmの両方で公開済みです（全5パッケージ）。セキュリティ修正、公式MCP SDK serverのpeer下限2.3.1、HTTPサンプルの入力制限を含みます。利用側も入力上限を明示設定してください。v1.3.0で追加されたRedis・Cloudflare Durable Objects・Firestoreの永続複数ラウンドFlow Storeを維持します。CIはNode.js 22/24、公式SDK、Redis、ローカルworkerd、Firestore Emulator、クリーンな利用側を検証します。[リリース](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.1) · [変更履歴](CHANGELOG.ja.md) · [npm](https://www.npmjs.com/package/mcp-usage-control) · [公開後検証の記録](https://github.com/git-ksk/mcp-usage-control/issues/303)。

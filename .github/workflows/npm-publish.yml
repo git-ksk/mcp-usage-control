@@ -52,7 +52,7 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ steps.release.outputs.tag }}
           fetch-depth: 0
@@ -61,7 +61,7 @@ jobs:
       # of the historical immutable release tag. Prior releases (e.g. v1.2.0)
       # predate verify-npm-registry.mjs: verify-only/idempotent reruns must not
       # silently fail or need to rewrite historical signed tags.
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           path: .verification-tools
@@ -82,7 +82,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: node .verification-tools/scripts/verify-npm-registry.test.mjs
+      - run: node --test .verification-tools/scripts/verify-npm-registry.test.mjs .verification-tools/scripts/verify-npm-consumer.test.mjs
 
       - name: Download exact GitHub Release package artifacts
         env:
@@ -187,24 +187,5 @@ jobs:
           VERSION: ${{ steps.release.outputs.version }}
         run: |
           set -euo pipefail
-          # Fresh scratch consumer; never install from a mutable workspace or
-          # execute third-party lifecycle scripts. npm validates registry-backed
-          # signatures/attestations independently of the metadata/byte check.
-          mkdir -p /tmp/muc-registry-audit
-          printf '{"name":"muc-registry-audit","version":"1.0.0","private":true}\n' > /tmp/muc-registry-audit/package.json
-          cd /tmp/muc-registry-audit
-          npm install --ignore-scripts --no-audit --no-fund --save-exact \
-            "mcp-usage-control@${VERSION}" \
-            "mcp-usage-control-mcp@${VERSION}" \
-            "mcp-usage-control-redis@${VERSION}" \
-            "mcp-usage-control-cloudflare@${VERSION}" \
-            "mcp-usage-control-firestore@${VERSION}"
-          npm audit signatures --json > /tmp/muc-registry-signatures.json
-          node -e '
-            const fs = require("node:fs");
-            const result = JSON.parse(fs.readFileSync("/tmp/muc-registry-signatures.json", "utf8"));
-            if (result.invalid?.length || result.missing?.length) {
-              throw new Error("npm registry signature/provenance verification was incomplete or invalid");
-            }
-            console.log("npm registry signatures/provenance: verified");
-          '
+          # Fresh consumer/cache per attempt; retry only exact-version propagation.
+          node .verification-tools/scripts/verify-npm-consumer.mjs "$VERSION" /tmp/muc-packs

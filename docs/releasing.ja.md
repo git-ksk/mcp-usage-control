@@ -90,6 +90,10 @@ npm publishは後日の明示的な別工程です。Git tag / GitHub Releaseが
 6. 検証・attest済みGitHub Release tarballのexact bytesをdependency順にpublish: core -> MCP / Redis / Cloudflare / Firestore adapter。
 7. supported Node.js floorのclean consumer projectからregistry metadata / installをverify。
 
+公開後の検証では、全5パッケージのexact version・成果物・provenanceを照合した後、空のconsumerと専用cacheでinstallします。対象versionのETARGETに限り最大8回（間隔15秒、各npm commandは120秒で打切り）再試行します。依存関係競合・integrityエラー・署名不備は即失敗。成功時は全5件のinstalled name/versionとnpm audit signaturesの署名・provenance結果を必須とします。
+
+公開が成功して最終検証だけ失敗した場合は、同じtagを指定しconfirm=false / verify_only=trueで再検証してください。公開済みversionの再publishやtag更新は行わず、verify-only workflowはpublish stepを実行しません。
+
 GitHub-hosted runnerではnpm Trusted Publishing / OIDCを優先します。long-lived npm tokenをrepository file、log、release artifactへ入れません。
 
 ## npm publication runtime

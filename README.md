@@ -162,6 +162,10 @@ Provider guides cover persistence, deployment, clock, and contention requirement
 
 [Browse all documentation →](docs/README.md)
 
+## Benchmark evidence (historical, reproducible)
+
+See the [August 29, 2026 raw results for all four stores](docs/benchmarks/) and [methodology and limitations](docs/provider-benchmarks.md). These are small local/emulator runs on Node 22.23.2 / Linux arm64, not current production SLOs or provider rankings.
+
 ## Project status
 
 **v1.3.1** was released on GitHub and npm on October 26, 2026 (UTC), across all five packages. It includes security fixes, an official MCP SDK server peer minimum of 2.3.1, and bounded HTTP example inputs; consumers must explicitly configure input limits too. Durable multi-round Flow Stores for Redis, Cloudflare Durable Objects and Firestore from v1.3.0 are retained. CI covers Node.js 22/24, the official MCP SDK, Redis, local workerd, Firestore Emulator, and clean package consumers. [Release](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.1) · [Changelog](CHANGELOG.md) · [npm](https://www.npmjs.com/package/mcp-usage-control) · [Post-publish verification record](https://github.com/git-ksk/mcp-usage-control/issues/303).

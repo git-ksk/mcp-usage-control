@@ -90,6 +90,10 @@ npm publication is a later, explicit operation. It must not happen merely becaus
 6. publish those exact validated/attested release tarball bytes in dependency order: core -> MCP / Redis / Cloudflare / Firestore adapters;
 7. verify registry metadata and installation from a clean consumer project on the supported Node.js floor.
 
+After verifying the exact registry versions, archive bytes and provenance metadata for all five packages, install into a fresh consumer with a fresh cache per attempt. Retry only ETARGET for an exact release package, at most eight attempts (15-second intervals, 120-second timeout per npm command). Peer conflicts, integrity errors and signature/provenance failures fail immediately. Successful verification requires all five installed names/versions and npm audit signatures evidence.
+
+If publication succeeded but final verification failed, rerun the same tag with confirm=false and verify_only=true. Do not republish immutable versions or rewrite tags; verify-only skips the publish step.
+
 Prefer npm Trusted Publishing / OIDC on GitHub-hosted runners. Do not add long-lived npm tokens to repository files, logs, or release artifacts.
 
 ## npm publication runtime

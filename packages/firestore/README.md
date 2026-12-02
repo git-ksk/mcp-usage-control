@@ -1,8 +1,10 @@
 # mcp-usage-control-firestore
 
-Server-side Firestore `UsageStore` adapter for [`mcp-usage-control`](https://github.com/git-ksk/mcp-usage-control/tree/main/packages/core#readme).
+Transactional Firestore store for shared MCP quotas and credits.
 
 > **Distribution:** Check the current published version on [npm](https://www.npmjs.com/package/mcp-usage-control-firestore) and find verified source artifacts on [GitHub Releases](https://github.com/git-ksk/mcp-usage-control/releases). For an unreleased source candidate or local tarballs, follow [Use from source](https://github.com/git-ksk/mcp-usage-control/blob/main/docs/using-from-source.md).
+
+[Practical adoption guide](https://github.com/git-ksk/mcp-usage-control/blob/main/docs/adoption-quickstart.md) · [Production store selection](https://github.com/git-ksk/mcp-usage-control/blob/main/docs/getting-started.md) · [Cost-bearing operations](https://github.com/git-ksk/mcp-usage-control/blob/main/docs/cost-bearing-operations.md)
 
 ```ts
 import { getFirestore } from 'firebase-admin/firestore';

@@ -4,9 +4,12 @@
 
 主なproject changeを記録します。
 
-## [Unreleased]
+## [1.3.2] — 公開候補（GitHub/npm公開は別途承認）
 
-現在entryはありません。
+- #303: npm伝播遅延時にexact-version ETARGETだけを有限再試行し、毎回新規consumer/cacheを利用。全5件の署名・provenance確認は必須。verify-onlyでは再公開しない。
+- npm全5パッケージのdescription、keywords、導入リンクを改善。
+- cross-spawnのCritical修正（7.1.0への限定override）と互換性が確認可能なCI action更新。Node 22+・peer下限・Store契約は維持。
+- 日英リリース手順と既存benchmarkの環境・制約を整理。
 
 ## [1.3.1]
 

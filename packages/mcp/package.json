@@ -1,7 +1,7 @@
 {
   "name": "mcp-usage-control-mcp",
-  "version": "1.3.1",
-  "description": "MCP TypeScript SDK v2 adapter for mcp-usage-control.",
+  "version": "1.3.2",
+  "description": "Wrap MCP TypeScript SDK v2 tools with atomic quotas, credits and failure-safe usage settlement.",
   "type": "module",
   "license": "Apache-2.0",
   "sideEffects": false,
@@ -48,7 +48,13 @@
     "model-context-protocol",
     "usage",
     "quota",
-    "middleware"
+    "middleware",
+    "ai-agents",
+    "usage-control",
+    "quota-management",
+    "cost-control",
+    "credits",
+    "atomic"
   ],
   "publishConfig": {
     "access": "public"
