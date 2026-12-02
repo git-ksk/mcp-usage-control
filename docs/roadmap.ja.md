@@ -218,18 +218,41 @@ v1.1.1の保守計画（#246、#248）と、v1.2.0のDeveloper Experience改善�
 - Core/Store/replay/settlement/flowの既存契約は維持。peer下限の引き上げはセキュリティ上の明示的な互換性変更として利用側影響を評価し、patchとして許容できることを確認する。
 - GitHub/source Releaseとnpm Trusted Publishingは最終SHAの検証後も**個別明示承認**が必要で、PRマージ・version変更は公開承認ではない。
 
-## 普及・導入改善（機能開発と並行）
+## 現行の実行計画（2026-12-02）
 
-- 公開情報・検索性・日英READMEと導入例の整備を先行し、利用者の課題と安全性の境界を明確にする。
-- 認証済みFree/Plus、AI APIコスト管理、プロバイダー別導入のガイドを検討。認証・決済・業務冪等性はアプリ側責務のまま。
-- 外部導入例、記事、閲覧・ダウンロードの傾向を追跡する。ただし自動処理によるDLを利用者数とみなさない。
-- npmパッケージ変更は次回の承認されたリリースで反映する。普及施策は既存会計契約の変更や公開承認を意味しない。
+| 対象 | 優先度 | 状況 | 管理 |
+| --- | --- | --- | --- |
+| GitHub上の普及施策 | P0 | 完了 | [#309](https://github.com/git-ksk/mcp-usage-control/pull/309) |
+| v1.3.2 — Maintenance & Adoption | P0 | 計画 | [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/2) |
+| v1.4.0 — Production Integration | P1 | 計画 | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
+| 普及・外部発信・効果測定 | 並行 | 継続 | [#310](https://github.com/git-ksk/mcp-usage-control/issues/310) |
+| v1.5.0以降 | P2 | 未確定 | 利用者の需要と実証に応じて判断 |
 
-## v1.4.0候補 — 実証を条件とするProtocol機能
+### v1.3.2 — 保守・品質保証・npm訴求改善
 
-- [#275 Tasks専用の会計アダプター](https://github.com/git-ksk/mcp-usage-control/issues/275)：**#272で公式2026-07-28 Tasksのサーバー受信側に実際の互換性があると証明した場合だけ**採用。公式拡張はstable schema snapshotとrequester/client APIを提供していますが、従来の2025-11-25受信側だけではmodern 2026-07-28のサーバー対応を意味しません。延期・ブロック判定も許容します。
-- [#273 Cloudflare remote Vector初回予約再照合](https://github.com/git-ksk/mcp-usage-control/issues/273)：**成立可能性の実証を先行**。現在remote scalarのread-only再照合は対応していますが、remote vectorのreserve ACK不明は未対応・fail-closedです。完全なbinding・認証・transaction・rollback証拠なしにVector対応済みとは宣言しません。
-- どちらもv1.3.1のセキュリティ保守を妨げず、バージョン割当は互換性の証明に応じて再判断します。Issue化は公開承認を意味しません。
+- **P0:** [#303](https://github.com/git-ksk/mcp-usage-control/issues/303) の公開後検証改善。伝播遅延への有限retry、署名・provenance・成果物の厳格検証、verify-onlyからの再公開禁止。
+- **P0:** Dependabotの未解決PRを個別に互換性審査し、採用・延期・却下を記録。破壊的API・peer・runtime変更はpatch対象外。
+- **P1:** 全5パッケージのnpm description・keywords・READMEを見直し、公開済み日英docs、セキュリティ案内、既存benchmarkの環境・制約を整理。
+
+**完了条件:** 公開API・Node 22+・永続schema・会計/flow契約の後方互換性、最終SHAでNode 22/24、Redis、Cloudflare workerd、Firestore Emulator、公式SDK、min/current peer、packed consumer、security audit、protected test (22) が合格。未対処High/Criticalや説明できないrelease-critical skipは不可。変更履歴・version・日英docsを揃え、個別承認されたGitHub/npm公開と成果物検証を完了する。新規プロトコル機能や外部普及目標はpatchの必須条件にしない。
+
+### v1.4.0 — 本番導入の容易性向上
+
+- **P1:** 認証済みFree/Plus月次クォータの実行例（server由来のidentity・plan、tenant共有枠、安定した操作ID、plan変更・window）。
+- **P1:** 課金を発生させないAI APIコスト管理実行例（最大消費量の予約、実使用量精算、追加消費前grow、不明なコストの保持）。
+- **P1:** Redis・Cloudflare・Firestoreの導入手順と公式SDK互換性・移行ガイドを改善。既存APIを優先し、追加APIは根拠と検証がある場合のみ。
+- **P2 / 条件付き:** [#273](https://github.com/git-ksk/mcp-usage-control/issues/273) remote vector初回予約のread-only再照合。完全なtrusted binding、ACK喪失、分離、deploy/rollbackを実証できた場合のみ実装。未対応時はfail-closedを維持。
+- **P2 / 条件付き:** [#275](https://github.com/git-ksk/mcp-usage-control/issues/275) Tasks adapter。#272の判断を最新の公式SDK min/current peerと2026-07-28 wire仕様で再評価し、実際のserver receiver相互運用と障害・cancel・renew・resumeをE2Eで実証できた場合のみ実装。
+
+**完了条件:** 新しい実行例の正常・拒否・競合・再試行・障害・identity分離、クリーンconsumer、日英docs、v1.3.2と同等の最終SHA release gatesおよび変更に対応する追加E2Eが合格。条件付き2件は延期理由を記録しmilestoneから外せるため、リリースを妨げない。
+
+### 普及施策（リリースと並行）
+
+GitHub説明文・Topics・日英READMEと[実践導入記事](adoption-quickstart.ja.md)は#309で完了。#310で外部発信、独立した導入例（公開同意を得たもの）、閲覧・DL推移を継続管理する。自動DLやcloneを利用者数とみなさない。npmメタデータはv1.3.2側で対応するが、外部発信やスター数はリリース条件にしない。
+
+### v1.5.0以降と対象外
+
+次期機能は利用者ニーズ、相互運用性と検証可能性に応じて選ぶ。認証基盤、課金・決済、汎用gateway、管理dashboard、業務結果のreplay、task schedulerはcore対象外。Python/Go等への移植は需要が確認されるまで未確約。既存の安全性境界は全バージョンで維持し、公開日程は固定しない。GitHub Releaseとnpm Trusted Publishingはそれぞれ明示承認を必要とする。
 
 ## 「v1 complete」の定義
 

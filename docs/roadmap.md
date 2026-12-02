@@ -218,18 +218,41 @@ The v1.1.1 maintenance plan **shipped** under separately approved source/npm rel
 - Preserve frozen Core/Store/replay/settlement/flow semantics and bilingual user-facing compatibility notes. Raising the SDK peer minimum is an intentional security compatibility constraint; assess consumer impact before declaring this a patch-safe release.
 - GitHub/source release and npm Trusted Publishing are **separate, explicitly authorized** operations after final exact-SHA checks, not implied by a PR merge or version bump.
 
-## Adoption and integration (parallel to feature development)
+## Active execution plan (2026-12-02)
 
-- Improve discovery, bilingual README and onboarding first; explain practical problems and safety boundaries.
-- Explore authenticated Free/paid plans, AI API cost-control and provider-specific integration guides. Authentication, billing and business idempotency stay application-owned.
-- Track documented adoption, articles, views and download trends without treating automated downloads as unique users.
-- npm package metadata changes belong to a future authorized release. Adoption work does not change accounting contracts or authorize publication.
+| Track | Priority | Status | Tracking |
+| --- | --- | --- | --- |
+| GitHub discovery and adoption | P0 | Complete | [#309](https://github.com/git-ksk/mcp-usage-control/pull/309) |
+| v1.3.2 — Maintenance & Adoption | P0 | Planned | [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/2) |
+| v1.4.0 — Production Integration | P1 | Planned | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
+| Outreach and adoption measurement | Parallel | Ongoing | [#310](https://github.com/git-ksk/mcp-usage-control/issues/310) |
+| v1.5.0 and later | P2 | Uncommitted | Evidence and user demand |
 
-## v1.4.0 candidate — conditional protocol enhancements
+### v1.3.2 — Maintenance & Adoption
 
-- [#275 Tasks receiver accounting adapter](https://github.com/git-ksk/mcp-usage-control/issues/275) **only if #272 confirms actual official 2026-07-28 Tasks *server-side receiver* interoperability** (not just a stable schema). The current official `@modelcontextprotocol/ext-tasks` release provides a stable schema snapshot, requester/client APIs, and legacy 2025-11-25 receiver support; it does **not** by itself prove stable 2026-07-28 server adapter availability. A blocked/deferred outcome is acceptable.
-- [#273 Cloudflare remote vector reserve reconciliation](https://github.com/git-ksk/mcp-usage-control/issues/273) **feasibility first**; the remote scalar read-only reconciliation path exists today, but remote **vector initial-reserve ACK** remains explicitly unsupported/fail-closed. Never claim vector parity without exact trusted binding, transaction/transport and rollback proof.
-- Neither conditional feature blocks v1.3.1 security maintenance. Version allocations are provisional until proven compatible; issue creation is not publication authorization.
+- **P0:** [#303](https://github.com/git-ksk/mcp-usage-control/issues/303) post-publish verification: bounded propagation retry, strict signatures/provenance/artifact checks, no publishing from verify-only runs.
+- **P0:** Review outstanding Dependabot PRs individually; record merge/defer/reject decisions. Breaking public API, peer or runtime changes are outside patch scope.
+- **P1:** Review npm descriptions, keywords and readmes across all five packages, align bilingual documentation/security guidance, and surface existing benchmark evidence with environment and limitations.
+
+**Acceptance:** preserve public API, Node 22+, persisted schemas and accounting/flow contracts. On the final candidate SHA, pass Node 22/24, Redis, Cloudflare workerd, Firestore Emulator, official SDK, min/current peers, packed consumers, security audit and protected test (22); no unmitigated High/Critical or unexplained release-critical skips. Align changelog, versions and bilingual docs; complete separately authorized GitHub/npm publication and artifact verification. No new protocol feature or outreach metric is a patch blocker.
+
+### v1.4.0 — Production Integration
+
+- **P1:** Runnable authenticated Free/paid monthly quota reference (server-derived identity/plan, shared tenant budgets, stable action identity, plan changes and windows).
+- **P1:** Runnable no-cost upstream AI API cost-control example (bounded pre-reserve, actual settlement, pre-growth before further exposure, conservative unknown-cost retention).
+- **P1:** Improve Redis, Cloudflare and Firestore onboarding and official SDK compatibility/migration guidance. Reuse current APIs; additive APIs require justification and proof.
+- **P2 / conditional:** [#273](https://github.com/git-ksk/mcp-usage-control/issues/273) remote vector initial-reserve read-only reconciliation only after full trusted binding, lost-ACK, isolation and deploy/rollback proof. Keep unsupported cases fail-closed.
+- **P2 / conditional:** [#275](https://github.com/git-ksk/mcp-usage-control/issues/275) Tasks adapter: revisit #272 on current official SDK min/current peers and 2026-07-28 wire semantics; adopt only with actual server receiver interoperability and failure/cancel/renew/resume E2E evidence.
+
+**Acceptance:** positive, denial, concurrency, retry, failure and identity-isolation tests for new examples; clean consumers, bilingual guides, final exact-SHA release gates equivalent to v1.3.2 and additional relevant E2E. Conditional candidates may be explicitly deferred and removed from the milestone; neither is a release blocker.
+
+### Adoption (parallel to releases)
+
+GitHub description, topics, bilingual README and [practical adoption guide](adoption-quickstart.md) are complete in #309. Track outreach, consented independent integration evidence and view/download trends in #310; automated downloads and clones are not users. npm metadata work belongs to v1.3.2, but outreach and star targets are not release gates.
+
+### v1.5.0 and later / exclusions
+
+Select future features based on demand, interoperability and verifiable evidence. Authentication platform, payment/billing, generic gateway, management dashboard, business-result replay and task scheduling remain outside core. Python/Go ports are uncommitted without demonstrated demand. Preserve all safety boundaries across releases; no fixed dates. GitHub Release and npm Trusted Publishing each require separate explicit authorization.
 
 ## v1 completion definition
 
