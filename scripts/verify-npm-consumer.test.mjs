@@ -84,4 +84,3 @@ test('invalid version and unbounded attempts rejected', async () => {
   await assert.rejects(execute(f,{maxAttempts:11}), /invalid/);
   assert.equal(f.calls.length,0);
 });
-
