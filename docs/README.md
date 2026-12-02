@@ -13,6 +13,7 @@ Start with the first two guides. Use the third when developing or installing fro
 1. **[Getting started](getting-started.md)** — what the library solves, the smallest example, and how to choose packages/stores.
 2. **[MCP integration](mcp-integration.md)** — practical examples for `protectTool()` and `protectMultiRoundTool()`.
 3. **[Use from source / local tarballs](using-from-source.md)** — contributor, unreleased-commit, local-patch, and pre-release installation paths alongside the published npm packages.
+4. **[Production integration reference](production-integration.md)** — authenticated monthly quotas, bounded AI API cost and durable Store migration.
 
 ## Choose a store
 

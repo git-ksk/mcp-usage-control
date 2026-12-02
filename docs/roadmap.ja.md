@@ -224,7 +224,7 @@ v1.1.1の保守計画（#246、#248）と、v1.2.0のDeveloper Experience改善�
 | --- | --- | --- | --- |
 | GitHub上の普及施策 | P0 | 完了 | [#309](https://github.com/git-ksk/mcp-usage-control/pull/309) |
 | v1.3.2 — Maintenance & Adoption | P0 | 公開済み | [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/2) |
-| v1.4.0 — Production Integration | P1 | 次期開発（計画） | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
+| v1.4.0 — Production Integration | P1 | 公開候補・最終受入 | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
 | 普及・外部発信・効果測定 | 並行 | 継続 | [#310](https://github.com/git-ksk/mcp-usage-control/issues/310) |
 | v1.5.0以降 | P2 | 未確定 | 利用者の需要と実証に応じて判断 |
 
@@ -243,8 +243,10 @@ v1.1.1の保守計画（#246、#248）と、v1.2.0のDeveloper Experience改善�
 - **P1:** 認証済みFree/Plus月次クォータの実行例（server由来のidentity・plan、tenant共有枠、安定した操作ID、plan変更・window）。
 - **P1:** 課金を発生させないAI APIコスト管理実行例（最大消費量の予約、実使用量精算、追加消費前grow、不明なコストの保持）。
 - **P1:** Redis・Cloudflare・Firestoreの導入手順と公式SDK互換性・移行ガイドを改善。既存APIを優先し、追加APIは根拠と検証がある場合のみ。
-- **P2 / 条件付き:** [#273](https://github.com/git-ksk/mcp-usage-control/issues/273) remote vector初回予約のread-only再照合。完全なtrusted binding、ACK喪失、分離、deploy/rollbackを実証できた場合のみ実装。未対応時はfail-closedを維持。
-- **P2 / 条件付き:** [#275](https://github.com/git-ksk/mcp-usage-control/issues/275) Tasks adapter。#272の判断を最新の公式SDK min/current peerと2026-07-28 wire仕様で再評価し、実際のserver receiver相互運用と障害・cancel・renew・resumeをE2Eで実証できた場合のみ実装。
+- **P2 / 延期（後続管理）:** [#273](https://github.com/git-ksk/mcp-usage-control/issues/273) remote vector初回予約のread-only再照合。完全なtrusted binding、ACK喪失、分離、deploy/rollbackを実証できた場合のみ実装。未対応時はfail-closedを維持。
+- **P2 / 延期（後続管理）:** [#275](https://github.com/git-ksk/mcp-usage-control/issues/275) Tasks adapter。#272の判断を最新の公式SDK min/current peerと2026-07-28 wire仕様で再評価し、実際のserver receiver相互運用と障害・cancel・renew・resumeをE2Eで実証できた場合のみ実装。
+
+**実装状況:** 認証済みクォータ・上限付きコスト管理の実行例と日英導入ガイドを#316で追加。#273は既存scalar lookupによるvector ACK回復が拒否されることを実証、#275はSDK 2.3.1/2.4.0・ext-tasks 0.2.3のreceiver実証条件を満たさず、いずれも延期してマイルストーンから除外。既存のfail-closed境界を維持。公開は別途承認。
 
 **完了条件:** 新しい実行例の正常・拒否・競合・再試行・障害・identity分離、クリーンconsumer、日英docs、v1.3.2と同等の最終SHA release gatesおよび変更に対応する追加E2Eが合格。条件付き2件は延期理由を記録しmilestoneから外せるため、リリースを妨げない。
 

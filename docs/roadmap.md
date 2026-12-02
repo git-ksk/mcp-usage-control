@@ -224,7 +224,7 @@ The v1.1.1 maintenance plan **shipped** under separately approved source/npm rel
 | --- | --- | --- | --- |
 | GitHub discovery and adoption | P0 | Complete | [#309](https://github.com/git-ksk/mcp-usage-control/pull/309) |
 | v1.3.2 — Maintenance & Adoption | P0 | Released | [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/2) |
-| v1.4.0 — Production Integration | P1 | Next (planned) | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
+| v1.4.0 — Production Integration | P1 | Candidate / final acceptance | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
 | Outreach and adoption measurement | Parallel | Ongoing | [#310](https://github.com/git-ksk/mcp-usage-control/issues/310) |
 | v1.5.0 and later | P2 | Uncommitted | Evidence and user demand |
 
@@ -243,8 +243,10 @@ The v1.1.1 maintenance plan **shipped** under separately approved source/npm rel
 - **P1:** Runnable authenticated Free/paid monthly quota reference (server-derived identity/plan, shared tenant budgets, stable action identity, plan changes and windows).
 - **P1:** Runnable no-cost upstream AI API cost-control example (bounded pre-reserve, actual settlement, pre-growth before further exposure, conservative unknown-cost retention).
 - **P1:** Improve Redis, Cloudflare and Firestore onboarding and official SDK compatibility/migration guidance. Reuse current APIs; additive APIs require justification and proof.
-- **P2 / conditional:** [#273](https://github.com/git-ksk/mcp-usage-control/issues/273) remote vector initial-reserve read-only reconciliation only after full trusted binding, lost-ACK, isolation and deploy/rollback proof. Keep unsupported cases fail-closed.
-- **P2 / conditional:** [#275](https://github.com/git-ksk/mcp-usage-control/issues/275) Tasks adapter: revisit #272 on current official SDK min/current peers and 2026-07-28 wire semantics; adopt only with actual server receiver interoperability and failure/cancel/renew/resume E2E evidence.
+- **P2 / deferred (backlog):** [#273](https://github.com/git-ksk/mcp-usage-control/issues/273) remote vector initial-reserve read-only reconciliation only after full trusted binding, lost-ACK, isolation and deploy/rollback proof. Keep unsupported cases fail-closed.
+- **P2 / deferred (backlog):** [#275](https://github.com/git-ksk/mcp-usage-control/issues/275) Tasks adapter: revisit #272 on current official SDK min/current peers and 2026-07-28 wire semantics; adopt only with actual server receiver interoperability and failure/cancel/renew/resume E2E evidence.
+
+**Implementation status:** #316 added runnable authenticated quotas, bounded cost control and bilingual onboarding. #273 demonstrated that existing scalar lookup rejects vector ACK recovery; #275 did not meet the receiver interoperability gate on SDK 2.3.1/2.4.0 with ext-tasks 0.2.3. Both are deferred and removed from the milestone; existing fail-closed boundaries remain. Publication remains separately authorized.
 
 **Acceptance:** positive, denial, concurrency, retry, failure and identity-isolation tests for new examples; clean consumers, bilingual guides, final exact-SHA release gates equivalent to v1.3.2 and additional relevant E2E. Conditional candidates may be explicitly deferred and removed from the milestone; neither is a release blocker.
 

@@ -117,13 +117,41 @@ test('unknown or invalid cost retains full reserve and no further step starts', 
 for (const [method,expectedCalls] of [['reserve',0],['markLiable',0],['renew',0],['growReservation',1],['settle',2]]) {
   test('committed '+method+' with lost ACK never retries paid work or releases uncertain cost', { timeout: 20000 }, async()=>{
     let injected=false;
-    const store=decorated({ [method]:async(s,x)=>{ const result=await s[method](x); if(!injected){injected=true;throw new Error('internal-error');} return result; } });
+    let original;
+    const store=decorated({
+      reserve: async (s, x) => { original ??= x; return s.reserve(x); },
+      [method]: async (s, x) => {
+        if (method === 'reserve') original ??= x;
+        const result = await s[method](x);
+        if (!injected) { injected=true; throw new Error('internal-error'); }
+        return result;
+      },
+    });
     await fixture({store},async(server,connect,account)=>{
       const c=await connect(account()); const action=id();
       denied(await invoke(c,'ai-cost',action));
       assert.equal(server.metrics.upstreamCalls,expectedCalls);
       denied(await invoke(c,'ai-cost',action));
       assert.equal(server.metrics.upstreamCalls,expectedCalls);
+      // Independently probe the authoritative headroom of each participating
+      // budget, not just handler-entry counts. Settlement ACK loss retains
+      // actual 5; growth ACK loss retains 7; other failures retain 4.
+      const retained = method === 'settle' ? 5 : method === 'growReservation' ? 7 : 4;
+      assert.ok(original);
+      for (const budget of original.budgets) {
+        const probe = units => store.reserve({
+          request: { ...original.request, tool: 'headroom-probe', operationId: id() },
+          budgets: [budget], units, ttlMs: 10000,
+        });
+        const remaining = budget.limit - retained;
+        const over = await probe(remaining + 1);
+        assert.equal(over.accepted, false);
+        assert.equal(over.reason, 'quota_exceeded');
+        assert.equal(over.remaining, remaining);
+        const exact = await probe(remaining);
+        assert.equal(exact.accepted, true);
+        await store.settle({ reservationId: exact.reservation.id, actualUnits: 0, outcome: 'probe' });
+      }
     });
   });
 }
@@ -133,4 +161,37 @@ test('concurrent reservations share bounded cost capacity', { timeout: 20000 }, 
     const results=await Promise.all([invoke(c,'ai-cost'),invoke(c,'ai-cost')]);
     for(const result of results) denied(result);
     assert.equal(server.metrics.upstreamCalls,1);
+  }));
+
+test('progressive work crossing a month keeps the original budget keys', { timeout: 20000 }, () => {
+  let now = Date.parse('2026-12-31T23:59:59Z');
+  const initial = [], growth = [];
+  const store = decorated({
+    reserve: async (s,x) => { initial.push(x.budgets.map(b=>b.key)); return s.reserve(x); },
+    growReservation: async (s,x) => { growth.push(x.budgets.map(b=>b.key)); return s.growReservation(x); },
+  });
+  return fixture({ store, clock: () => now, upstream: async ({step}) => {
+    if (step === 0) now = Date.parse('2027-01-01T00:00:00Z');
+    return step === 0 ? 3 : 2;
+  } }, async (_server,connect,account) => {
+    const c = await connect(account());
+    ok(await invoke(c,'ai-cost'));
+    assert.equal(growth.length,1);
+    assert.deepEqual([...growth[0]].sort(), [...initial[0]].sort());
+    ok(await invoke(c,'ai-cost'));
+    assert.notDeepEqual(initial[0],initial[1]);
+    assert.deepEqual([...growth[1]].sort(), [...initial[1]].sort());
+  });
+});
+test('invalid credentials, action ID and oversized bodies do not reach a metered handler', { timeout: 20000 }, () =>
+  fixture({}, async (server,connect,account) => {
+    const token = account();
+    const c = await connect(token);
+    const response = await fetch(server.url, {method:'POST', headers:{authorization:'Bearer '+id()}, body:'{}'});
+    assert.equal(response.status,401);
+    const oversized = await fetch(server.url, {method:'POST',headers:{authorization:'Bearer '+token},body:'x'.repeat(65537)});
+    assert.equal(oversized.status,413);
+    denied(await invoke(c,'monthly-report','not-a-uuid'));
+    denied(await invoke(c,'ai-cost',id(),{ costLimit:1000 }));
+    assert.deepEqual(server.metrics,{reports:0,upstreamCalls:0});
   }));
