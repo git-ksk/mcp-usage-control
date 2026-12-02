@@ -225,7 +225,6 @@ v1.1.1の保守計画（#246、#248）と、v1.2.0のDeveloper Experience改善�
 | GitHub上の普及施策 | P0 | 完了 | [#309](https://github.com/git-ksk/mcp-usage-control/pull/309) |
 | v1.3.2 — Maintenance & Adoption | P0 | 公開済み | [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/2) |
 | v1.4.0 — Production Integration | P1 | 公開済み | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
-| 普及・外部発信・効果測定 | 並行 | 継続 | [#310](https://github.com/git-ksk/mcp-usage-control/issues/310) |
 | v1.5.0以降 | P2 | 未確定 | 利用者の需要と実証に応じて判断 |
 
 ### v1.3.2 — 保守・品質保証・npm訴求改善（公開済み）
@@ -250,9 +249,9 @@ v1.1.1の保守計画（#246、#248）と、v1.2.0のDeveloper Experience改善�
 
 **完了条件:** 新しい実行例の正常・拒否・競合・再試行・障害・identity分離、クリーンconsumer、日英docs、v1.3.2と同等の最終SHA release gatesおよび変更に対応する追加E2Eが合格。条件付き2件は延期理由を記録しmilestoneから外せるため、リリースを妨げない。
 
-### 普及施策（リリースと並行）
+### 導入資料
 
-GitHub説明文・Topics・日英READMEと[実践導入記事](adoption-quickstart.ja.md)は#309で完了。#310で外部発信、独立した導入例（公開同意を得たもの）、閲覧・DL推移を継続管理する。自動DLやcloneを利用者数とみなさない。npmメタデータはv1.3.2で公開済み。外部発信やスター数はリリース条件にしない。
+日英READMEと[実践導入ガイド](adoption-quickstart.ja.md)は#309で整備済み。npmメタデータはv1.3.2で改善し、[本番導入リファレンス](production-integration.ja.md)はv1.4.0で追加しました。
 
 ### v1.5.0以降と対象外
 

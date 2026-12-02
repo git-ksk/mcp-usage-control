@@ -225,7 +225,6 @@ The v1.1.1 maintenance plan **shipped** under separately approved source/npm rel
 | GitHub discovery and adoption | P0 | Complete | [#309](https://github.com/git-ksk/mcp-usage-control/pull/309) |
 | v1.3.2 — Maintenance & Adoption | P0 | Released | [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/2) |
 | v1.4.0 — Production Integration | P1 | Released | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
-| Outreach and adoption measurement | Parallel | Ongoing | [#310](https://github.com/git-ksk/mcp-usage-control/issues/310) |
 | v1.5.0 and later | P2 | Uncommitted | Evidence and user demand |
 
 ### v1.3.2 — Maintenance & Adoption (released)
@@ -250,9 +249,9 @@ The v1.1.1 maintenance plan **shipped** under separately approved source/npm rel
 
 **Acceptance:** positive, denial, concurrency, retry, failure and identity-isolation tests for new examples; clean consumers, bilingual guides, final exact-SHA release gates equivalent to v1.3.2 and additional relevant E2E. Conditional candidates may be explicitly deferred and removed from the milestone; neither is a release blocker.
 
-### Adoption (parallel to releases)
+### Integration resources
 
-GitHub description, topics, bilingual README and [practical adoption guide](adoption-quickstart.md) are complete in #309. Track outreach, consented independent integration evidence and view/download trends in #310; automated downloads and clones are not users. npm metadata improvements shipped in v1.3.2; outreach and star targets are not release gates.
+The bilingual README and [practical integration guide](adoption-quickstart.md) were completed in #309. npm metadata improvements shipped in v1.3.2 and the [production integration reference](production-integration.md) shipped in v1.4.0.
 
 ### v1.5.0 and later / exclusions
 
