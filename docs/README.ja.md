@@ -15,6 +15,7 @@ API名やclass名は英語のまま使いますが、説明文はできるだけ
 1. **[はじめに](getting-started.ja.md)** — 動かせる最小例、利用枠の仕組み、パッケージとストアの選び方。
 2. **[MCPサーバへの組み込み](mcp-integration.ja.md)** — `protectTool()` と `protectMultiRoundTool()` の設定。
 3. **[ソース・ローカルtarballから使う](using-from-source.ja.md)** — リポジトリ開発、ローカル修正、リリースアーカイブからの導入。
+4. **[本番導入リファレンス](production-integration.ja.md)** — 認証済み月次クォータ、上限付きAI APIコスト管理と永続Storeの移行。
 
 ## `mcp-usage-control-mcp` が分かりにくい場合
 
