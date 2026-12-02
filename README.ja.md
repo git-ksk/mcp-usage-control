@@ -2,7 +2,7 @@
 
 # mcp-usage-control
 
-**MCPツールの利用枠を、実行前の予約で守る。**
+**AIエージェントの利用上限を守る。MCPツールの原子的なクォータ・クレジット管理。**
 
 [![npm](https://img.shields.io/npm/v/mcp-usage-control?color=0f766e)](https://www.npmjs.com/package/mcp-usage-control)
 [![CI](https://github.com/git-ksk/mcp-usage-control/actions/workflows/ci.yml/badge.svg)](https://github.com/git-ksk/mcp-usage-control/actions/workflows/ci.yml)
@@ -20,6 +20,16 @@
 Free/Plusのクレジット、ユーザーごとの利用上限、組織全体の共通予算をMCPツールに組み込めます。`mcp-usage-control` は処理の前に利用枠を一括で予約し、終了後に実際の使用量を確定するライブラリです。
 
 残り10クレジットに対して10クレジットのレポートが2件同時に要求されても、開始できるのは1件だけ。有料処理の開始後にワーカーが落ちた場合は、不明な使用量を安易に返却しません。同じ処理の再試行では、再実行防止情報の保持期間中、別の予約を新たに作りません。
+
+## こんなサービスに
+
+- **Free / Plus:** 無料ユーザーに月50クレジット、有料ユーザーに500クレジット。並列実行でも上限を超えないように制御する。
+- **AI APIのコスト管理:** 最大消費量を実行前に予約し、実測値で精算する。追加消費は追加予約できた場合だけ許可する。
+- **マルチテナントSaaS:** ユーザー・組織の利用枠を同時に確保し、どちらか不足すれば実行を拒否する。
+
+既存のMCPサーバーに組み込むライブラリで、専用ゲートウェイや課金サービスは不要です。コスト上限の保証には、最大消費量の事前予約または追加消費前の原子的な追加予約が必要です。
+
+[実践導入ガイド](docs/adoption-quickstart.ja.md) · [実行可能なMCPデモ](examples/mcp-protect-tool/README.ja.md) · [AI APIコスト管理](docs/cost-bearing-operations.ja.md) · [性能測定と制約](docs/provider-benchmarks.ja.md)
 
 ## できること
 
@@ -154,7 +164,7 @@ npm install mcp-usage-control mcp-usage-control-mcp mcp-usage-control-redis
 
 ## プロジェクトの状態
 
-**v1.3.0** ではCloudflare Durable Objects / Firestoreの永続MCP複数ラウンドFlow Storeを追加し、Redisを含む公式SDK E2Eと配布候補の独立検証を強化しています。変更範囲は[変更履歴](CHANGELOG.ja.md)を参照。GitHub Releaseとnpmへの公開は別工程です。各公開の完了状態は[GitHub Releases](https://github.com/git-ksk/mcp-usage-control/releases)と[npm](https://www.npmjs.com/package/mcp-usage-control)で確認してください。v1.3.0はGitHub/npm両方で公開済みで、tarball一致・provenance検証済みです。v1.3.1は未マージのセキュリティ修正候補で、導入する際はSDK server 2.3.1以上に更新し、入力上限を明示設定してください。CIではNode.js 22/24、Redis、公式MCP SDK、ローカルworkerd、Firestore Emulator、クリーンな利用側を検証します。
+**v1.3.1** は2026-10-27（JST）にGitHubとnpmの両方で公開済みです（全5パッケージ）。セキュリティ修正、公式MCP SDK serverのpeer下限2.3.1、HTTPサンプルの入力制限を含みます。利用側も入力上限を明示設定してください。v1.3.0で追加されたRedis・Cloudflare Durable Objects・Firestoreの永続複数ラウンドFlow Storeを維持します。CIはNode.js 22/24、公式SDK、Redis、ローカルworkerd、Firestore Emulator、クリーンな利用側を検証します。[リリース](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.1) · [変更履歴](CHANGELOG.ja.md) · [npm](https://www.npmjs.com/package/mcp-usage-control) · [公開後検証の記録](https://github.com/git-ksk/mcp-usage-control/issues/303)。
 
 単一ラウンドと複数ラウンドのMCP利用量管理に対応しています。MCP Tasksの安定版専用アダプターは未提供です。定義済みの処理モデルは [Tasksの利用量管理](docs/mcp-tasks-accounting.ja.md) にまとめています。
 

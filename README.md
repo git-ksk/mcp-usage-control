@@ -2,7 +2,7 @@
 
 # mcp-usage-control
 
-**Usage limits for MCP tools. Reserve before you run.**
+**Keep AI agents within budget. Atomic quotas and credits for MCP tools.**
 
 [![npm](https://img.shields.io/npm/v/mcp-usage-control?color=0f766e)](https://www.npmjs.com/package/mcp-usage-control)
 [![CI](https://github.com/git-ksk/mcp-usage-control/actions/workflows/ci.yml/badge.svg)](https://github.com/git-ksk/mcp-usage-control/actions/workflows/ci.yml)
@@ -20,6 +20,16 @@
 Give your MCP tools Free/Plus credits, per-user quotas, and shared tenant budgets. `mcp-usage-control` reserves capacity atomically before work starts, then settles actual usage afterward.
 
 When two reports compete for the last 10 credits, only one starts. When a worker crashes after paid work may have begun, unknown usage is retained conservatively. Retrying the same logical operation does not create a second independent reservation during replay retention.
+
+## Use cases
+
+- **Free / paid plans:** give free users 50 monthly credits and paid users 500, enforcing limits even when tools run concurrently.
+- **AI API cost control:** reserve maximum billable exposure before dispatch, settle actual usage, and grow the reservation before additional billable work.
+- **Multi-tenant SaaS:** enforce user and organization budgets together; deny execution if either lacks capacity.
+
+Add it to your existing MCP server without replacing your gateway or adopting a billing platform. A hard cost cap requires bounded exposure reserved before dispatch or atomic growth before additional billable work.
+
+[Practical adoption guide](docs/adoption-quickstart.md) · [Runnable MCP demo](examples/mcp-protect-tool/README.md) · [AI API cost control](docs/cost-bearing-operations.md) · [Benchmarks and limitations](docs/provider-benchmarks.md)
 
 ## Why use it?
 
@@ -154,7 +164,7 @@ Provider guides cover persistence, deployment, clock, and contention requirement
 
 ## Project status
 
-**v1.3.0** adds durable multi-round MCP Flow Stores for Cloudflare Durable Objects and Firestore, with real official-SDK E2E for Redis and both new providers; see the [changelog](CHANGELOG.md). GitHub/source release and npm registry publication use separate verification workflows: check the [GitHub Releases](https://github.com/git-ksk/mcp-usage-control/releases) and [npm registry](https://www.npmjs.com/package/mcp-usage-control) for the authoritative publication status. v1.3.0 was independently released to both with validated tarball identity and provenance. v1.3.1 is an unmerged security patch candidate; use the secure SDK server >=2.3.1 peer with explicit input bounds when adopting it. CI covers Node.js 22/24, Redis, official MCP SDK, local Cloudflare workerd, Firestore Emulator, and clean package consumers.
+**v1.3.1** was released on GitHub and npm on October 26, 2026 (UTC), across all five packages. It includes security fixes, an official MCP SDK server peer minimum of 2.3.1, and bounded HTTP example inputs; consumers must explicitly configure input limits too. Durable multi-round Flow Stores for Redis, Cloudflare Durable Objects and Firestore from v1.3.0 are retained. CI covers Node.js 22/24, the official MCP SDK, Redis, local workerd, Firestore Emulator, and clean package consumers. [Release](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.1) · [Changelog](CHANGELOG.md) · [npm](https://www.npmjs.com/package/mcp-usage-control) · [Post-publish verification record](https://github.com/git-ksk/mcp-usage-control/issues/303).
 
 Single-round and multi-round MCP accounting are supported. A stable first-class MCP Tasks adapter remains deferred; see [Tasks accounting](docs/mcp-tasks-accounting.md) for the defined lifecycle boundary.
 
