@@ -2,6 +2,8 @@
 
 [English](firestore.md) | [日本語](firestore.ja.md)
 
+[本番導入リファレンス](production-integration.ja.md)：認証済み月次クォータ、上限付きAI APIコスト管理、Store選択と移行。
+
 `mcp-usage-control-firestore` は、Firestoreを利用上限の判定とreservation管理に使うためのStore実装です。
 
 Firebase Admin SDKやGoogle CloudのNode.js Firestore clientを、そのまま渡して使えます。

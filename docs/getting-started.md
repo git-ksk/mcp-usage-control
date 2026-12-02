@@ -2,6 +2,8 @@
 
 [English](getting-started.md) | [日本語](getting-started.ja.md)
 
+[Production integration reference](production-integration.md): authenticated monthly quotas, bounded AI API cost control, provider selection and migration.
+
 Add a monthly credit limit to a tool, then choose the integration and storage your application needs. This guide starts with a runnable local example and introduces the production boundaries afterward.
 
 ## Install

@@ -2,6 +2,8 @@
 
 [English](redis.md) | [日本語](redis.ja.md)
 
+[本番導入リファレンス](production-integration.ja.md)：認証済み月次クォータ、上限付きAI APIコスト管理、Store選択と移行。
+
 `mcp-usage-control-redis` は `mcp-usage-control` のdistributed production-store adapterです。
 
 ## インストール

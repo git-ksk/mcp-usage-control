@@ -43,7 +43,7 @@ jobs:
           run_integration=false
           for path in "${changed[@]}"; do
             case "$path" in
-              packages/firestore/*|packages/firestore/**|packages/core/*|packages/core/**|packages/mcp/*|packages/mcp/**|.github/workflows/firestore-integration.yml)
+              packages/firestore/*|packages/firestore/**|packages/core/*|packages/core/**|packages/mcp/*|packages/mcp/**|examples/mcp-protect-tool/*|examples/mcp-protect-tool/**|.github/workflows/firestore-integration.yml)
                 run_integration=true
                 break
                 ;;
@@ -113,6 +113,7 @@ jobs:
             @modelcontextprotocol/server@2.3.1 \
             zod@^4.6.7
           cp "$GITHUB_WORKSPACE/packages/firestore/test/mcp-sdk-e2e.mjs" ./firestore-sdk-e2e.mjs
+          cp "$GITHUB_WORKSPACE/examples/mcp-protect-tool/production-"*.mjs ./
 
       - name: Run Firestore adapter against Local Emulator Suite
         shell: bash
@@ -121,7 +122,7 @@ jobs:
           emulators:exec
           --only firestore
           --project demo-muc-firestore
-          "pnpm --filter mcp-usage-control-firestore test:emulator && node examples/mcp-durable-multi-round/run.mjs firestore"
+          "pnpm --filter mcp-usage-control-firestore test:emulator && node examples/mcp-durable-multi-round/run.mjs firestore && node /tmp/muc-fs-consumer/production-provider-e2e.mjs firestore"
 
   firestore-safety:
     name: firestore-safety

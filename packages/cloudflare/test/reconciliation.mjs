@@ -136,3 +136,49 @@ const absent = await reconcileRemoteCloudflareReserve(
 assert.equal(absent.status, 'absent');
 
 console.log('Cloudflare reserve reconciliation integration: PASS');
+
+// #273: negative capability proof. Do not infer remote vector recovery from
+// the existing scalar read-only lookup. A lost ACK must not permit another
+// reservation or a metered dispatch. Run only against disposable local workerd.
+if (new URL(endpoint).protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(new URL(endpoint).hostname)) {
+  const vectorRequest = request('vector-lost-ack');
+  const dimensions = [
+    { key: 'requests', units: 1, budgets: [{ key: nonce + ':vector-requests', limit: 1 }] },
+    { key: 'tokens', units: 3, budgets: [{ key: nonce + ':vector-tokens', limit: 3 }] },
+  ];
+  const vectorInput = { request: vectorRequest, dimensions, ttlMs: 60_000 };
+  let sent = 0;
+  const lostVector = new RemoteCloudflareUsageStore({ endpoint, headers: authHeaders,
+    fetch: async (input, init) => {
+      sent++;
+      const reply = await fetch(input, init);
+      assert.equal(reply.ok, true);
+      await reply.text();
+      throw new Error('simulated lost vector ACK');
+    },
+  });
+  await assert.rejects(() => lostVector.reserveVector(vectorInput),
+    error => error instanceof CloudflareUsageTransportError && error.code === 'network');
+  assert.equal(sent, 1);
+  const wrongScalar = { request: vectorRequest, units: 0, budgets: dimensions[0].budgets };
+  for (let i = 0; i < 3; i++) {
+    await assert.rejects(() => reconcileRemoteCloudflareReserve({ endpoint, headers: authHeaders }, wrongScalar));
+  }
+  // Different tenant is a different operation identity; scalar lookup finds no row.
+  const isolated = await reconcileRemoteCloudflareReserve({ endpoint, headers: authHeaders }, {
+    ...wrongScalar, request: { ...vectorRequest, principal: { ...vectorRequest.principal, tenantId: 'other-tenant' } },
+  });
+  assert.equal(isolated.status, 'absent');
+  // The committed vector still retains capacity in EACH dimension. Scalar
+  // lookup failures neither refund nor mutate it.
+  for (const [index, dimension] of dimensions.entries()) {
+    const denied = await store.reserve({
+      request: request('vector-competitor-' + index), units: dimension.units,
+      budgets: dimension.budgets, ttlMs: 10_000,
+    });
+    assert.equal(denied.accepted, false);
+    assert.equal(denied.reason, 'quota_exceeded');
+    assert.equal(denied.remaining, 0);
+  }
+  console.log('PASS #273 negative gate: lost vector ACK retained all budgets; scalar lookup rejected; tenant isolation preserved');
+}

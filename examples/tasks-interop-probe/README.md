@@ -33,3 +33,27 @@ make task status authoritative for usage/cost liability.
 This is a narrow negative compatibility proof. It is **not** an end-to-end
 receiver implementation, a correctness proof for future SDK versions, or a
 claim that requester/client Tasks execution is absent.
+
+## v1.4.0 recheck (2026-12-02)
+
+Recheck in a disposable npm project, outside the release dependency graph:
+
+```sh
+probe="$(pwd)/examples/tasks-interop-probe/probe-v140.mjs"
+dir="$(mktemp -d)"
+cp "$probe" "$dir/probe.mjs"
+(cd "$dir" && printf '{"private":true,"type":"module"}\n' > package.json && \
+  for sdk in 2.3.1 2.4.0; do
+    npm install --ignore-scripts --no-audit --no-fund --no-package-lock --save-exact \
+      "@modelcontextprotocol/client@$sdk" "@modelcontextprotocol/server@$sdk" \
+      @modelcontextprotocol/ext-tasks@0.2.3 && node probe.mjs || exit 1
+  done)
+rm -rf "$dir"
+```
+
+The extension's exported declaration still binds a Client, not a Server.
+On both exact SDK versions the legacy client methods are installed, modern
+`tools/call` and `tasks/update` are absent, and the attempted server receiver
+registration rejects. This negative probe is not a modern Tasks E2E.
+Keep #275 deferred until an official server receiver and lifecycle interoperability
+are proven; do not add a polyfill or dependency to the published packages.

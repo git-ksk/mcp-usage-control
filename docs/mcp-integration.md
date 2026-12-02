@@ -2,6 +2,8 @@
 
 [English](mcp-integration.md) | [日本語](mcp-integration.ja.md)
 
+[Production integration reference](production-integration.md): authenticated monthly quotas, bounded AI API cost control, provider selection and migration.
+
 `mcp-usage-control-mcp` adapts the core lifecycle to `@modelcontextprotocol/server` v2 tool handlers. Use `protectTool()` for single-round tools and `protectMultiRoundTool()` for explicit MCP v2 `input_required` suspend/resume flows.
 
 ## Install

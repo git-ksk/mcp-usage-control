@@ -8,7 +8,7 @@
 import { McpServer, createMcpHandler, createRequestStateCodec, inputRequired } from '@modelcontextprotocol/server';
 import { UsageControl } from 'mcp-usage-control';
 import { protectMultiRoundTool } from 'mcp-usage-control-mcp';
-import { CloudflareUsageStore } from 'mcp-usage-control-cloudflare';
+import { CloudflareUsageStore, createCloudflareUsageStoreGateway } from 'mcp-usage-control-cloudflare';
 import { CloudflareMcpUsageFlowStore } from 'mcp-usage-control-cloudflare/mcp-flow';
 export { UsageControlDurableObject } from 'mcp-usage-control-cloudflare/worker';
 export { CloudflareMcpFlowDurableObject } from 'mcp-usage-control-cloudflare/mcp-flow-worker';
@@ -17,6 +17,14 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/health') return new Response('ok');
+    if (url.pathname === '/v1/usage-store' &&
+        (url.hostname === '127.0.0.1' || url.hostname === 'localhost') &&
+        env.MCP_USAGE_ENABLE_FAULT_INJECTION === '1') {
+      return createCloudflareUsageStoreGateway({
+        namespace: env.USAGE_CONTROL, domainName: 'candidate-production-integration',
+        authorize: req => req.headers.get('authorization') === 'Bearer ' + env.MCP_USAGE_TEST_TOKEN,
+      })(request);
+    }
     if ((url.hostname !== '127.0.0.1' && url.hostname !== 'localhost') ||
         url.pathname !== '/test/mcp-sdk' ||
         request.headers.get('authorization') !== `Bearer ${env.MCP_USAGE_TEST_TOKEN}`) {

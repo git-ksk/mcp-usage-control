@@ -2,6 +2,8 @@
 
 [English](getting-started.md) | [日本語](getting-started.ja.md)
 
+[本番導入リファレンス](production-integration.ja.md)：認証済み月次クォータ、上限付きAI APIコスト管理、Store選択と移行。
+
 ツールに月次クレジットの上限を付け、アプリに合う連携方法と保存先を選びます。まずローカルで動く例を試し、その後で本番利用に必要な条件を確認します。
 
 ## インストール

@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtemp, writeFile, rm, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { realpathSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { RELEASE_PACKAGES } from './verify-npm-registry.mjs';
 
@@ -78,7 +78,7 @@ export async function verifyConsumer({ version, artifactsDirectory, maxAttempts 
   }
 }
 
-if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   await verifyConsumer({ version: process.argv[2] ?? '', artifactsDirectory: process.argv[3] }).catch(error => {
     console.error('consumer verification FAILED: ' + error.message);
     process.exitCode = 1;
