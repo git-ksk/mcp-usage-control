@@ -56,7 +56,7 @@ if (args.includes('--help') || args.includes('-h') || !provider) {
     if (providers.includes('cloudflare') && startWorkerd) {
       await assertWorkerdPortAvailable();
       temporaryDirectory = await mkdtemp(join(tmpdir(), 'muc-v130-do-sdk-e2e-'));
-      workerd = spawn('pnpm', ['dlx', 'wrangler@4.114.0', 'dev', '--local',
+      workerd = spawn('pnpm', ['dlx', 'wrangler@4.170.0', 'dev', '--local',
         '--config', 'packages/cloudflare/wrangler.test.jsonc',
         '--persist-to', temporaryDirectory, '--port', '8799'],
       { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });

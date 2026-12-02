@@ -1,8 +1,10 @@
 # mcp-usage-control-mcp
 
-MCP TypeScript SDK v2 adapter for `mcp-usage-control`.
+Wrap MCP TypeScript SDK v2 tools with atomic quotas, credits and failure-safe usage settlement.
 
 > **Distribution:** Check the current published version on [npm](https://www.npmjs.com/package/mcp-usage-control-mcp) and find verified source artifacts on [GitHub Releases](https://github.com/git-ksk/mcp-usage-control/releases). For an unreleased source candidate or local tarballs, follow [Use from source](https://github.com/git-ksk/mcp-usage-control/blob/main/docs/using-from-source.md).
+
+[Practical adoption guide](https://github.com/git-ksk/mcp-usage-control/blob/main/docs/adoption-quickstart.md) · [Production store selection](https://github.com/git-ksk/mcp-usage-control/blob/main/docs/getting-started.md) · [Cost-bearing operations](https://github.com/git-ksk/mcp-usage-control/blob/main/docs/cost-bearing-operations.md)
 
 ## English
 

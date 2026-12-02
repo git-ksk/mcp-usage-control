@@ -28,7 +28,7 @@ Cloudflareはrepositoryのlocal workerd configを起動し、localhost gateway�
 
 ```console
 MCP_USAGE_CLOUDFLARE_TOKEN=local-integration-token \
-  pnpm dlx wrangler@4.114.0 dev --local \
+  pnpm dlx wrangler@4.170.0 dev --local \
   --config packages/cloudflare/wrangler.test.jsonc \
   --port 8799
 

@@ -14,7 +14,7 @@ jobs:
     outputs:
       run_integration: ${{ steps.scope.outputs.run_integration }}
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Detect Cloudflare-relevant changes
@@ -56,7 +56,7 @@ jobs:
     if: needs.changes.outputs.run_integration == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
         with:
           version: 10.15.0
@@ -76,7 +76,7 @@ jobs:
           # Each run starts with isolated DO state. Local Wrangler defaults can
           # otherwise persist previous deterministic conformance operation IDs.
           WRANGLER_STATE="$(mktemp -d /tmp/muc-workerd-state.XXXXXX)"
-          pnpm dlx wrangler@4.114.0 dev --local \
+          pnpm dlx wrangler@4.170.0 dev --local \
             --config packages/cloudflare/wrangler.test.jsonc \
             --persist-to "$WRANGLER_STATE" \
             --port 8799 >/tmp/muc-cloudflare-wrangler.log 2>&1 &
@@ -141,7 +141,7 @@ jobs:
             "$GITHUB_WORKSPACE/packages/cloudflare/wrangler.test.jsonc" > wrangler.jsonc
           # Use a different test port: the earlier source-workerd test may be
           # completing shutdown; do not accidentally reuse its HTTP endpoint.
-          pnpm dlx wrangler@4.114.0 dev --local --config wrangler.jsonc --port 8800 \
+          pnpm dlx wrangler@4.170.0 dev --local --config wrangler.jsonc --port 8800 \
             --persist-to /tmp/muc-cf-candidate-do >/tmp/muc-cf-candidate-workerd.log 2>&1 &
           WORKER_PID=$!
           trap 'kill "$WORKER_PID" 2>/dev/null || true; cat /tmp/muc-cf-candidate-workerd.log || true' EXIT
