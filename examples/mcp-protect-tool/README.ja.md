@@ -38,4 +38,4 @@ PASS: unknown post-dispatch cost does not silently refund; no business replay.
 
 `MemoryUsageStore`は単一プロセスの検証専用で、再起動時に消え、複数レプリカ間で共有されません。本番用には[Redis](../../docs/redis.ja.md)、[Cloudflare Durable Objects](../../docs/cloudflare.ja.md)、[Firestore](../../docs/firestore.ja.md)等から選び、各Storeの時計・耐久性・原子性・フェイルオーバーを別途検証してください。このサンプルだけで分散運用の安全性は証明できません。`input_required`の複数ラウンドには、署名検証された状態と共有atomic flow Storeによる`protectMultiRoundTool()`が必要です（サンプルは単一ラウンドのみ）。
 
-障害・ACK不明の判断は[トラブルシューティング](../../docs/troubleshooting.ja.md)、[操作再照合](../../docs/operation-reconciliation.ja.md)、[インシデント対応](../../docs/incident-response.ja.md)を参照。[CoreのFree/Plus例](../free-plus-credits/README.md)、[入門](../../docs/getting-started.ja.md)、[MCP連携](../../docs/mcp-integration.ja.md)も合わせて参照してください。
+障害・ACK不明の判断は[トラブルシューティング](../../docs/troubleshooting.ja.md)、[操作再照合](../../docs/operation-reconciliation.ja.md)、[インシデント対応](../../docs/incident-response.ja.md)を参照。[CoreのFree/Plus例](../free-plus-credits/README.ja.md)、[入門](../../docs/getting-started.ja.md)、[MCP連携](../../docs/mcp-integration.ja.md)も合わせて参照してください。

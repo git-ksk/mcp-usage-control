@@ -1,5 +1,7 @@
 # Free / Plus monthly credits
 
+[English](README.md) | [日本語](README.ja.md)
+
 A runnable, self-verifying first example for `mcp-usage-control`.
 
 It models:
