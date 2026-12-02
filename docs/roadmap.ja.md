@@ -12,7 +12,7 @@ generic gateway、billing ledger、governance system、workflow engineへ広げ�
 
 ## 現在のbaseline
 
-**v1.3.1は2026-10-27（JST）にGitHub/npm公開済み（全5パッケージ）。** Node.js 22+の5パッケージで既存のtransactional usage enforcementとdurable flowの契約を維持します。v1.3.0のGitHub Releaseとnpm Trusted Publishingは個別承認・成果物一致・provenance検証を完了（[#268](https://github.com/git-ksk/mcp-usage-control/issues/268)）。以前のv1.2.0検証は[#252](https://github.com/git-ksk/mcp-usage-control/issues/252)に記録済みです。[v1.3.0 Release](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.0) と新規保守計画 [#300](https://github.com/git-ksk/mcp-usage-control/issues/300) を参照してください。
+**v1.3.2は2026-12-02にGitHub/npm正式公開済み（全5パッケージ）。** Node.js 22+の5パッケージで既存のtransactional usage enforcementとdurable flowの契約を維持します。[v1.3.2 Release](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.2) と [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) に最終受入・配布物一致・provenance検証を記録。v1.3.0の検証記録は[#268](https://github.com/git-ksk/mcp-usage-control/issues/268)、v1.2.0は[#252](https://github.com/git-ksk/mcp-usage-control/issues/252)、v1.3.1の保守記録は[#300](https://github.com/git-ksk/mcp-usage-control/issues/300)を参照。
 
 初回publication gate #6は完了・close済みです。v1.1.0もseparate authorizationされたmanual Trusted Publishing pathを使い、registry provenanceとGitHub Release assetとのbyte identityを独立verifyしました。今後のregistry publicationも引き続き独立authorize対象です。
 
@@ -210,7 +210,7 @@ v1.1.1の保守計画（#246、#248）と、v1.2.0のDeveloper Experience改善�
 
 ## v1.3.1 — セキュリティ保守パッチ（公開済み）
 
-**状況：公開済み。** [GitHub Release](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.1) とnpm全5パッケージの公開を確認。公開後の独立した再検証も成功。検証CIの伝播遅延対策は[#303](https://github.com/git-ksk/mcp-usage-control/issues/303)に残します。以下は当時の保守要件です。 [親Issue #300](https://github.com/git-ksk/mcp-usage-control/issues/300)。2026-10-26の定期監査でHigh 4件を検出。MCP SDK server（<2.3.0、HTTP client間メッセージ混線・メモリ枯渇）、Zod（<4.6.6、検証時のメモリ枯渇）、Vite（<=7.3.6、Windowsの開発ツール経由のパス検証回避）。
+**状況：公開済み。** [GitHub Release](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.1) とnpm全5パッケージの公開を確認。公開後の独立した再検証も成功。検証CIの伝播遅延対策はv1.3.2で完了（[#303](https://github.com/git-ksk/mcp-usage-control/issues/303)）。以下は当時の保守要件です。 [親Issue #300](https://github.com/git-ksk/mcp-usage-control/issues/300)。2026-10-26の定期監査でHigh 4件を検出。MCP SDK server（<2.3.0、HTTP client間メッセージ混線・メモリ枯渇）、Zod（<4.6.6、検証時のメモリ枯渇）、Vite（<=7.3.6、Windowsの開発ツール経由のパス検証回避）。
 
 - MCP SDK serverの下限を公開MCP adapter peer含め更新し、Zod/Vite/Vitestとlockfileを最小修正。[#278](https://github.com/git-ksk/mcp-usage-control/pull/278)は既存Dependabotの参照対象であり自動マージしない。
 - 実行可能なHTTP MCPサンプルはbodyサイズとtool inputの要素数に上限を設け、requestごとに新しいserver/transportを生成。過大入力で有料handlerへ到達しないことを検証。SDKのアップグレードだけでは`maxToolInputElements`は有効にならず、利用側でも明示設定が必要。
@@ -223,12 +223,14 @@ v1.1.1の保守計画（#246、#248）と、v1.2.0のDeveloper Experience改善�
 | 対象 | 優先度 | 状況 | 管理 |
 | --- | --- | --- | --- |
 | GitHub上の普及施策 | P0 | 完了 | [#309](https://github.com/git-ksk/mcp-usage-control/pull/309) |
-| v1.3.2 — Maintenance & Adoption | P0 | 計画 | [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/2) |
-| v1.4.0 — Production Integration | P1 | 計画 | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
+| v1.3.2 — Maintenance & Adoption | P0 | 公開済み | [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/2) |
+| v1.4.0 — Production Integration | P1 | 次期開発（計画） | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
 | 普及・外部発信・効果測定 | 並行 | 継続 | [#310](https://github.com/git-ksk/mcp-usage-control/issues/310) |
 | v1.5.0以降 | P2 | 未確定 | 利用者の需要と実証に応じて判断 |
 
-### v1.3.2 — 保守・品質保証・npm訴求改善
+### v1.3.2 — 保守・品質保証・npm訴求改善（公開済み）
+
+**実績:** 2026-12-02にGitHub/npm公開と全5パッケージの配布物・署名・provenance検証を完了。npm伝播は29回目で成功。#303、#296、#311およびマイルストーンはクローズ済み。依存関係PRは3件採用・4件延期。Firestore開発用依存関係のModerate 3件は後続管理し、High/Criticalは0件。以下は実施済みの計画・受入条件。
 
 - **P0:** [#303](https://github.com/git-ksk/mcp-usage-control/issues/303) の公開後検証改善。伝播遅延への有限retry、署名・provenance・成果物の厳格検証、verify-onlyからの再公開禁止。
 - **P0:** Dependabotの未解決PRを個別に互換性審査し、採用・延期・却下を記録。破壊的API・peer・runtime変更はpatch対象外。
@@ -248,7 +250,7 @@ v1.1.1の保守計画（#246、#248）と、v1.2.0のDeveloper Experience改善�
 
 ### 普及施策（リリースと並行）
 
-GitHub説明文・Topics・日英READMEと[実践導入記事](adoption-quickstart.ja.md)は#309で完了。#310で外部発信、独立した導入例（公開同意を得たもの）、閲覧・DL推移を継続管理する。自動DLやcloneを利用者数とみなさない。npmメタデータはv1.3.2側で対応するが、外部発信やスター数はリリース条件にしない。
+GitHub説明文・Topics・日英READMEと[実践導入記事](adoption-quickstart.ja.md)は#309で完了。#310で外部発信、独立した導入例（公開同意を得たもの）、閲覧・DL推移を継続管理する。自動DLやcloneを利用者数とみなさない。npmメタデータはv1.3.2で公開済み。外部発信やスター数はリリース条件にしない。
 
 ### v1.5.0以降と対象外
 

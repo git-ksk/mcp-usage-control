@@ -4,7 +4,9 @@
 
 All notable project changes are recorded here.
 
-## [1.3.2] — candidate (GitHub/npm publication separately authorized)
+## [1.3.2] - 2026-12-02
+
+Released on GitHub and npm across all five packages. See [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) for publication verification.
 
 - #303: retry only exact-version ETARGET on bounded fresh consumers/caches; mandatory signature and provenance evidence for all five packages. Verify-only never republishes.
 - Improve all five npm descriptions, keywords and onboarding links.

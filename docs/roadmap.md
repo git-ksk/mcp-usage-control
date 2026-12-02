@@ -12,7 +12,7 @@ The project should deepen correctness and production usability at that boundary 
 
 ## Current baseline
 
-**v1.3.1 shipped on GitHub and npm on 2026-10-26 (UTC), across all five packages.** The five Node.js 22+ packages preserve the protected transactional usage-enforcement and durable-flow contracts. v1.3.0 has independently authorized source/registry releases, with artifact-byte/provenance verification documented in [#268](https://github.com/git-ksk/mcp-usage-control/issues/268). The earlier v1.2.0 distribution evidence is recorded in [#252](https://github.com/git-ksk/mcp-usage-control/issues/252). See [v1.3.0](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.0); the new security maintenance plan is [#300](https://github.com/git-ksk/mcp-usage-control/issues/300).
+**v1.3.2 shipped on GitHub and npm on 2026-12-02, across all five packages.** The five Node.js 22+ packages preserve the protected transactional usage-enforcement and durable-flow contracts. See [v1.3.2](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.2) and [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) for final acceptance and artifact-byte/provenance verification. Historical distribution evidence is recorded in [#268](https://github.com/git-ksk/mcp-usage-control/issues/268) (v1.3.0), [#252](https://github.com/git-ksk/mcp-usage-control/issues/252) (v1.2.0) and [#300](https://github.com/git-ksk/mcp-usage-control/issues/300) (v1.3.1 maintenance).
 
 The first-publication gate #6 remains complete and closed. v1.1.0 used the same separately authorized manual Trusted Publishing path, with registry provenance and byte identity against GitHub Release assets independently verified. Future registry publications remain separately authorized operations; source-release progress never implies registry publication.
 
@@ -210,7 +210,7 @@ The v1.1.1 maintenance plan **shipped** under separately approved source/npm rel
 
 ## v1.3.1 — security maintenance patch (released)
 
-**Status: released.** The [GitHub Release](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.1) and all five npm versions are published. Independent verify-only rerun succeeded; post-publish propagation hardening remains in [#303](https://github.com/git-ksk/mcp-usage-control/issues/303). The following are historical maintenance requirements. [Release issue #300](https://github.com/git-ksk/mcp-usage-control/issues/300). The scheduled 2026-10-26 security audit found four High advisories: MCP SDK server (<2.3.0, cross-client message isolation and memory exhaustion), Zod (<4.6.6, validation memory exhaustion), and Vite (<=7.3.6, Windows-only dev-tool launch-editor path check).
+**Status: released.** The [GitHub Release](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.1) and all five npm versions are published. Independent verify-only rerun succeeded; post-publish propagation hardening was completed in v1.3.2 ([#303](https://github.com/git-ksk/mcp-usage-control/issues/303)). The following are historical maintenance requirements. [Release issue #300](https://github.com/git-ksk/mcp-usage-control/issues/300). The scheduled 2026-10-26 security audit found four High advisories: MCP SDK server (<2.3.0, cross-client message isolation and memory exhaustion), Zod (<4.6.6, validation memory exhaustion), and Vite (<=7.3.6, Windows-only dev-tool launch-editor path check).
 
 - Update the official SDK server minimum (including the published MCP adapter peer range), Zod, Vite and patched Vitest; audit exactly the workspace lockfile and packaged consumer compatibility. [#278](https://github.com/git-ksk/mcp-usage-control/pull/278) is overlapping Dependabot input, not an automatic merge instruction.
 - Harden runnable HTTP MCP examples with finite body and tool-argument collection bounds, a fresh server/transport per request, and tests showing oversized input never enters a metered handler. Third-party consumers must set their own limits: an SDK upgrade alone does **not** enable `maxToolInputElements`.
@@ -223,12 +223,14 @@ The v1.1.1 maintenance plan **shipped** under separately approved source/npm rel
 | Track | Priority | Status | Tracking |
 | --- | --- | --- | --- |
 | GitHub discovery and adoption | P0 | Complete | [#309](https://github.com/git-ksk/mcp-usage-control/pull/309) |
-| v1.3.2 — Maintenance & Adoption | P0 | Planned | [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/2) |
-| v1.4.0 — Production Integration | P1 | Planned | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
+| v1.3.2 — Maintenance & Adoption | P0 | Released | [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/2) |
+| v1.4.0 — Production Integration | P1 | Next (planned) | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
 | Outreach and adoption measurement | Parallel | Ongoing | [#310](https://github.com/git-ksk/mcp-usage-control/issues/310) |
 | v1.5.0 and later | P2 | Uncommitted | Evidence and user demand |
 
-### v1.3.2 — Maintenance & Adoption
+### v1.3.2 — Maintenance & Adoption (released)
+
+**Outcome:** GitHub/npm publication and artifact, signature and provenance verification for all five packages completed on 2026-12-02. Registry propagation completed on attempt 29. #303, #296, #311 and the milestone are closed. Three dependency PRs were adopted and four deferred. Three Moderate advisories remain in the Firestore development dependency chain for follow-up; High/Critical were zero. The original completed scope and acceptance criteria follow.
 
 - **P0:** [#303](https://github.com/git-ksk/mcp-usage-control/issues/303) post-publish verification: bounded propagation retry, strict signatures/provenance/artifact checks, no publishing from verify-only runs.
 - **P0:** Review outstanding Dependabot PRs individually; record merge/defer/reject decisions. Breaking public API, peer or runtime changes are outside patch scope.
@@ -248,7 +250,7 @@ The v1.1.1 maintenance plan **shipped** under separately approved source/npm rel
 
 ### Adoption (parallel to releases)
 
-GitHub description, topics, bilingual README and [practical adoption guide](adoption-quickstart.md) are complete in #309. Track outreach, consented independent integration evidence and view/download trends in #310; automated downloads and clones are not users. npm metadata work belongs to v1.3.2, but outreach and star targets are not release gates.
+GitHub description, topics, bilingual README and [practical adoption guide](adoption-quickstart.md) are complete in #309. Track outreach, consented independent integration evidence and view/download trends in #310; automated downloads and clones are not users. npm metadata improvements shipped in v1.3.2; outreach and star targets are not release gates.
 
 ### v1.5.0 and later / exclusions
 

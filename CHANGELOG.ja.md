@@ -4,7 +4,9 @@
 
 主なproject changeを記録します。
 
-## [1.3.2] — 公開候補（GitHub/npm公開は別途承認）
+## [1.3.2] - 2026-12-02
+
+GitHubとnpmの両方で正式公開済み（全5パッケージ）。公開検証記録は[#311](https://github.com/git-ksk/mcp-usage-control/issues/311)。
 
 - #303: npm伝播遅延時にexact-version ETARGETだけを有限再試行し、毎回新規consumer/cacheを利用。全5件の署名・provenance確認は必須。verify-onlyでは再公開しない。
 - npm全5パッケージのdescription、keywords、導入リンクを改善。
