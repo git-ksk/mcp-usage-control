@@ -12,7 +12,7 @@ The project should deepen correctness and production usability at that boundary 
 
 ## Current baseline
 
-**v1.3.2 shipped on GitHub and npm on 2026-12-02, across all five packages.** The five Node.js 22+ packages preserve the protected transactional usage-enforcement and durable-flow contracts. See [v1.3.2](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.2) and [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) for final acceptance and artifact-byte/provenance verification. Historical distribution evidence is recorded in [#268](https://github.com/git-ksk/mcp-usage-control/issues/268) (v1.3.0), [#252](https://github.com/git-ksk/mcp-usage-control/issues/252) (v1.2.0) and [#300](https://github.com/git-ksk/mcp-usage-control/issues/300) (v1.3.1 maintenance).
+**v1.4.0 shipped on GitHub and npm on 2026-12-02, across all five packages.** The five Node.js 22+ packages preserve the protected transactional usage-enforcement and durable-flow contracts. See [v1.4.0](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.4.0) and [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) for final acceptance and artifact-byte/provenance verification. Historical distribution evidence is recorded in [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) (v1.3.2), [#300](https://github.com/git-ksk/mcp-usage-control/issues/300) (v1.3.1), [#268](https://github.com/git-ksk/mcp-usage-control/issues/268) (v1.3.0) and [#252](https://github.com/git-ksk/mcp-usage-control/issues/252) (v1.2.0).
 
 The first-publication gate #6 remains complete and closed. v1.1.0 used the same separately authorized manual Trusted Publishing path, with registry provenance and byte identity against GitHub Release assets independently verified. Future registry publications remain separately authorized operations; source-release progress never implies registry publication.
 
@@ -186,7 +186,7 @@ The v1.1.1 maintenance plan **shipped** under separately approved source/npm rel
 3. Portable conformance, provider-specific regression evidence, supported-runtime/peer matrix, and the protected aggregate release gate remain green, with bilingual docs and examples kept synchronized.
 4. No embedded authentication, subscription billing, pricing catalog, generic gateway/control plane, authoritative dashboard, or business-side-effect replay is added to the core.
 
-**Historical execution:** v1.1.1 and v1.2.0 security/implementation/audit work and separately approved GitHub/npm publishing are complete. Outstanding Dependabot/Actions proposals still require individual compatibility review. For next work see adoption and the conditional v1.4.0 candidates below.
+**Historical execution:** v1.1.1 and v1.2.0 security/implementation/audit work and separately approved GitHub/npm publishing are complete. Outstanding Dependabot/Actions proposals still require individual compatibility review. See the execution plan below for ongoing adoption and future candidates.
 
 ## v1.3.0 — durable MCP multi-round provider parity (released 2026-10-20)
 
@@ -224,7 +224,7 @@ The v1.1.1 maintenance plan **shipped** under separately approved source/npm rel
 | --- | --- | --- | --- |
 | GitHub discovery and adoption | P0 | Complete | [#309](https://github.com/git-ksk/mcp-usage-control/pull/309) |
 | v1.3.2 — Maintenance & Adoption | P0 | Released | [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/2) |
-| v1.4.0 — Production Integration | P1 | Candidate / final acceptance | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
+| v1.4.0 — Production Integration | P1 | Released | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
 | Outreach and adoption measurement | Parallel | Ongoing | [#310](https://github.com/git-ksk/mcp-usage-control/issues/310) |
 | v1.5.0 and later | P2 | Uncommitted | Evidence and user demand |
 
@@ -238,7 +238,7 @@ The v1.1.1 maintenance plan **shipped** under separately approved source/npm rel
 
 **Acceptance:** preserve public API, Node 22+, persisted schemas and accounting/flow contracts. On the final candidate SHA, pass Node 22/24, Redis, Cloudflare workerd, Firestore Emulator, official SDK, min/current peers, packed consumers, security audit and protected test (22); no unmitigated High/Critical or unexplained release-critical skips. Align changelog, versions and bilingual docs; complete separately authorized GitHub/npm publication and artifact verification. No new protocol feature or outreach metric is a patch blocker.
 
-### v1.4.0 — Production Integration
+### v1.4.0 — Production Integration (released)
 
 - **P1:** Runnable authenticated Free/paid monthly quota reference (server-derived identity/plan, shared tenant budgets, stable action identity, plan changes and windows).
 - **P1:** Runnable no-cost upstream AI API cost-control example (bounded pre-reserve, actual settlement, pre-growth before further exposure, conservative unknown-cost retention).
@@ -246,7 +246,7 @@ The v1.1.1 maintenance plan **shipped** under separately approved source/npm rel
 - **P2 / deferred (backlog):** [#273](https://github.com/git-ksk/mcp-usage-control/issues/273) remote vector initial-reserve read-only reconciliation only after full trusted binding, lost-ACK, isolation and deploy/rollback proof. Keep unsupported cases fail-closed.
 - **P2 / deferred (backlog):** [#275](https://github.com/git-ksk/mcp-usage-control/issues/275) Tasks adapter: revisit #272 on current official SDK min/current peers and 2026-07-28 wire semantics; adopt only with actual server receiver interoperability and failure/cancel/renew/resume E2E evidence.
 
-**Implementation status:** #316 added runnable authenticated quotas, bounded cost control and bilingual onboarding. #273 demonstrated that existing scalar lookup rejects vector ACK recovery; #275 did not meet the receiver interoperability gate on SDK 2.3.1/2.4.0 with ext-tasks 0.2.3. Both are deferred and removed from the milestone; existing fail-closed boundaries remain. Publication remains separately authorized.
+**Outcome:** GitHub/npm publication and artifact, signature and provenance verification for all five packages completed on 2026-12-02. Registry propagation completed on attempt 16. #312 and the milestone are closed. #316 added runnable authenticated quotas, bounded cost control and bilingual onboarding. #273 demonstrated that existing scalar lookup rejects vector ACK recovery; #275 did not meet the receiver interoperability gate on SDK 2.3.1/2.4.0 with ext-tasks 0.2.3. Both are deferred and removed from the milestone; existing fail-closed boundaries remain. Final main CI, including #317 acceptance tests, passed. Three known Moderate development-chain advisories remain for follow-up.
 
 **Acceptance:** positive, denial, concurrency, retry, failure and identity-isolation tests for new examples; clean consumers, bilingual guides, final exact-SHA release gates equivalent to v1.3.2 and additional relevant E2E. Conditional candidates may be explicitly deferred and removed from the milestone; neither is a release blocker.
 

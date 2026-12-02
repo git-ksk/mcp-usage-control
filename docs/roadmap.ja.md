@@ -12,7 +12,7 @@ generic gateway、billing ledger、governance system、workflow engineへ広げ�
 
 ## 現在のbaseline
 
-**v1.3.2は2026-12-02にGitHub/npm正式公開済み（全5パッケージ）。** Node.js 22+の5パッケージで既存のtransactional usage enforcementとdurable flowの契約を維持します。[v1.3.2 Release](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.2) と [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) に最終受入・配布物一致・provenance検証を記録。v1.3.0の検証記録は[#268](https://github.com/git-ksk/mcp-usage-control/issues/268)、v1.2.0は[#252](https://github.com/git-ksk/mcp-usage-control/issues/252)、v1.3.1の保守記録は[#300](https://github.com/git-ksk/mcp-usage-control/issues/300)を参照。
+**v1.4.0は2026-12-02にGitHub/npm正式公開済み（全5パッケージ）。** Node.js 22+の5パッケージで既存のtransactional usage enforcementとdurable flowの契約を維持します。[v1.4.0 Release](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.4.0) と [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) に最終受入・配布物一致・provenance検証を記録。過去の公開検証記録は[#311](https://github.com/git-ksk/mcp-usage-control/issues/311)（v1.3.2）、[#300](https://github.com/git-ksk/mcp-usage-control/issues/300)（v1.3.1）、[#268](https://github.com/git-ksk/mcp-usage-control/issues/268)（v1.3.0）、[#252](https://github.com/git-ksk/mcp-usage-control/issues/252)（v1.2.0）を参照。
 
 初回publication gate #6は完了・close済みです。v1.1.0もseparate authorizationされたmanual Trusted Publishing pathを使い、registry provenanceとGitHub Release assetとのbyte identityを独立verifyしました。今後のregistry publicationも引き続き独立authorize対象です。
 
@@ -186,7 +186,7 @@ v1.1.1の保守計画（#246、#248）と、v1.2.0のDeveloper Experience改善�
 3. portable conformance、provider別の回帰証拠、対応runtime/peer matrix、protected aggregate release gateがgreenであり、英日docsと例が一致すること。
 4. 認証、サブスクリプション請求、価格表、汎用gateway/control plane、権威的なdashboard、業務副作用の再実行をcoreへ持ち込まないこと。
 
-**過去の実施:** v1.1.1とv1.2.0の実装・監査・個別承認されたGitHub/npm公開は完了しました。未マージのDependabot/Actions PRは引き続き別途互換性を審査します。次の実行計画は普及・導入改善と条件付きv1.4.0候補を参照してください。
+**過去の実施:** v1.1.1とv1.2.0の実装・監査・個別承認されたGitHub/npm公開は完了しました。未マージのDependabot/Actions PRは引き続き別途互換性を審査します。現在の普及施策と後続候補は下記の実行計画を参照してください。
 
 ## v1.3.0 — MCP複数ラウンドのProvider対応強化（2026-10-20公開済み）
 
@@ -224,7 +224,7 @@ v1.1.1の保守計画（#246、#248）と、v1.2.0のDeveloper Experience改善�
 | --- | --- | --- | --- |
 | GitHub上の普及施策 | P0 | 完了 | [#309](https://github.com/git-ksk/mcp-usage-control/pull/309) |
 | v1.3.2 — Maintenance & Adoption | P0 | 公開済み | [#311](https://github.com/git-ksk/mcp-usage-control/issues/311) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/2) |
-| v1.4.0 — Production Integration | P1 | 公開候補・最終受入 | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
+| v1.4.0 — Production Integration | P1 | 公開済み | [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) / [milestone](https://github.com/git-ksk/mcp-usage-control/milestone/3) |
 | 普及・外部発信・効果測定 | 並行 | 継続 | [#310](https://github.com/git-ksk/mcp-usage-control/issues/310) |
 | v1.5.0以降 | P2 | 未確定 | 利用者の需要と実証に応じて判断 |
 
@@ -238,7 +238,7 @@ v1.1.1の保守計画（#246、#248）と、v1.2.0のDeveloper Experience改善�
 
 **完了条件:** 公開API・Node 22+・永続schema・会計/flow契約の後方互換性、最終SHAでNode 22/24、Redis、Cloudflare workerd、Firestore Emulator、公式SDK、min/current peer、packed consumer、security audit、protected test (22) が合格。未対処High/Criticalや説明できないrelease-critical skipは不可。変更履歴・version・日英docsを揃え、個別承認されたGitHub/npm公開と成果物検証を完了する。新規プロトコル機能や外部普及目標はpatchの必須条件にしない。
 
-### v1.4.0 — 本番導入の容易性向上
+### v1.4.0 — 本番導入の容易性向上（公開済み）
 
 - **P1:** 認証済みFree/Plus月次クォータの実行例（server由来のidentity・plan、tenant共有枠、安定した操作ID、plan変更・window）。
 - **P1:** 課金を発生させないAI APIコスト管理実行例（最大消費量の予約、実使用量精算、追加消費前grow、不明なコストの保持）。
@@ -246,7 +246,7 @@ v1.1.1の保守計画（#246、#248）と、v1.2.0のDeveloper Experience改善�
 - **P2 / 延期（後続管理）:** [#273](https://github.com/git-ksk/mcp-usage-control/issues/273) remote vector初回予約のread-only再照合。完全なtrusted binding、ACK喪失、分離、deploy/rollbackを実証できた場合のみ実装。未対応時はfail-closedを維持。
 - **P2 / 延期（後続管理）:** [#275](https://github.com/git-ksk/mcp-usage-control/issues/275) Tasks adapter。#272の判断を最新の公式SDK min/current peerと2026-07-28 wire仕様で再評価し、実際のserver receiver相互運用と障害・cancel・renew・resumeをE2Eで実証できた場合のみ実装。
 
-**実装状況:** 認証済みクォータ・上限付きコスト管理の実行例と日英導入ガイドを#316で追加。#273は既存scalar lookupによるvector ACK回復が拒否されることを実証、#275はSDK 2.3.1/2.4.0・ext-tasks 0.2.3のreceiver実証条件を満たさず、いずれも延期してマイルストーンから除外。既存のfail-closed境界を維持。公開は別途承認。
+**実績:** 2026-12-02にGitHub/npm公開と全5パッケージの配布物・署名・provenance検証を完了。npm伝播は16回目で成功。#312とマイルストーンはクローズ済み。認証済みクォータ・上限付きコスト管理の実行例と日英導入ガイドを#316で追加。#273は既存scalar lookupによるvector ACK回復が拒否されることを実証、#275はSDK 2.3.1/2.4.0・ext-tasks 0.2.3のreceiver実証条件を満たさず、いずれも延期してマイルストーンから除外。既存のfail-closed境界を維持。#317の追加検証を含む最終mainのCIは合格。既知の開発用依存関係のModerate 3件は後続管理。
 
 **完了条件:** 新しい実行例の正常・拒否・競合・再試行・障害・identity分離、クリーンconsumer、日英docs、v1.3.2と同等の最終SHA release gatesおよび変更に対応する追加E2Eが合格。条件付き2件は延期理由を記録しmilestoneから外せるため、リリースを妨げない。
 
