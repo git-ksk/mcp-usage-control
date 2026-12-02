@@ -4,7 +4,9 @@
 
 All notable project changes are recorded here.
 
-## [1.4.0] — candidate (publication separately authorized)
+## [1.4.0] - 2026-12-02
+
+Released on GitHub and npm across all five packages. See [#312](https://github.com/git-ksk/mcp-usage-control/issues/312) for publication verification.
 
 - Runnable official-SDK authenticated Free/Plus monthly quotas, tenant budgets, plan/window transitions and stable operation identity.
 - Bounded fake AI API cost control: pre-growth before exposure, actual settlement and conservative stop on ambiguous acknowledgements.

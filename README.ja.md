@@ -170,7 +170,7 @@ npm install mcp-usage-control mcp-usage-control-mcp mcp-usage-control-redis
 
 ## プロジェクトの状態
 
-**v1.3.2** は2026-12-02にGitHubとnpmの両方で正式公開済みです（全5パッケージ）。公開検証の伝播遅延対策、依存関係のセキュリティ保守、npmメタデータ改善を含み、既存API・会計/flow契約を維持します。公式MCP SDK serverのpeer下限は2.3.1、利用側の入力上限は明示設定が必要です。CIはNode.js 22/24、公式SDK、Redis、ローカルworkerd、Firestore Emulator、クリーンな利用側を検証します。[リリース](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.3.2) · [変更履歴](CHANGELOG.ja.md) · [npm](https://www.npmjs.com/package/mcp-usage-control) · [公開後検証の記録](https://github.com/git-ksk/mcp-usage-control/issues/311)。
+**v1.4.0** は2026-12-02にGitHubとnpmの両方で正式公開済みです（全5パッケージ）。認証済み月次クォータ、上限付きAI APIコスト管理の実行例、日英の本番導入・移行ガイドを追加し、既存API・会計/flow契約を維持します。公式MCP SDK serverのpeer下限は2.3.1、利用側の入力上限は明示設定が必要です。CIはNode.js 22/24、公式SDK、Redis、ローカルworkerd、Firestore Emulator、クリーンな利用側を検証します。[リリース](https://github.com/git-ksk/mcp-usage-control/releases/tag/v1.4.0) · [変更履歴](CHANGELOG.ja.md) · [npm](https://www.npmjs.com/package/mcp-usage-control) · [公開後検証の記録](https://github.com/git-ksk/mcp-usage-control/issues/312)。
 
 単一ラウンドと複数ラウンドのMCP利用量管理に対応しています。MCP Tasksの安定版専用アダプターは未提供です。定義済みの処理モデルは [Tasksの利用量管理](docs/mcp-tasks-accounting.ja.md) にまとめています。
 

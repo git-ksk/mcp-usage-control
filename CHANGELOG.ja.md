@@ -4,7 +4,9 @@
 
 主なproject changeを記録します。
 
-## [1.4.0] — 公開候補（公開は別途承認）
+## [1.4.0] - 2026-12-02
+
+GitHubとnpmの両方で正式公開済み（全5パッケージ）。公開検証記録は[#312](https://github.com/git-ksk/mcp-usage-control/issues/312)。
 
 - 公式SDKの認証済みFree/Plus月次クォータ例、tenant共有枠、plan変更・window・安定した操作ID。
 - 上限付きfake AI APIコスト管理、追加消費前grow、実使用量精算、ACK不明時の保守的停止。
