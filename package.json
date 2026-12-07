@@ -19,9 +19,9 @@
     "example:production": "pnpm build && pnpm --filter mcp-usage-control-example-protect-tool demo:production"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "typescript": "^5.9.0",
-    "vite": "7.3.7",
-    "vitest": "^4.1.12"
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "8.4.1",
+    "vitest": "^5.1.2"
   }
 }
